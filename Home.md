@@ -8,9 +8,10 @@ Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! TUK is aimed 
 
 1. [Getting Started](#getting-started)
 2. [Installation](#installation)
-3. [Usage](#usage)
-4. [Included Modules](#included-modules)
-7. [Support](#support)
+3. [Updating](#updating)
+4. [Usage](#usage)
+5. [Included Modules](#included-modules)
+6. [Support](#support)
 
 ## Getting Started
 
@@ -49,6 +50,25 @@ All you need is any old STM32 project!
     ```
 
  > :warning: Note that the CAN Wrapper Module requires additional steps to install since you need to enable CAN and TIM16 in your project settings before use. For detailed instructions, visit the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide).
+
+## Updating
+
+The following steps will update your copy of TUK to the most recent commit:
+1. Ensure your project repository is up-to-date and clean (`git pull` to update, then `git status` to check if it's clean. commit and push if it's not).
+2. `cd` into the root folder of the submodule.
+3. Enter `git pull`.
+4. `cd` back to the root folder of your project.
+5. Enter:
+```bash
+git add .
+git commit -m "Update TSAT Utilities Kit"
+git push
+```
+
+If you have multiple submodules in your project, you can update all of them at once by replacing steps 2-4 with:
+```bash
+git submodule foreach git pull origin master
+```
 
 ## Usage
 
