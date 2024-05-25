@@ -79,7 +79,7 @@ Note that most modules require initialisation before use. Refer to the module's 
 Here's some example code using the CAN Wrapper Module:
 
 ```c
-#include "util/can_wrapper.h"
+#include "tuk/can_wrapper.h"
 #include <stdbool.h>
 
 bool Report_PCB_Temp()
