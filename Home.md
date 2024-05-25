@@ -2,7 +2,7 @@
 
 ## Overview
 
-Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! this project is aimed at streamlining some common operations performed across subsystems. Here, you’ll find comprehensive documentation to help you get started with the kit and understand its features.
+Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! This project is aimed at streamlining some common operations performed across subsystems. Here, you’ll find comprehensive documentation to help you get started with the kit and understand its features.
 
 ## Table of Contents
 
