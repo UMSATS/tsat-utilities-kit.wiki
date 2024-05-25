@@ -44,8 +44,8 @@ CANWrapper_Init(wc_init);
 Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error context utility to catch errors when they occur.
 
 ```c
-#include "util/can_wrapper.h"
-#include "util/error_context.h"
+#include "tuk/can_wrapper.h"
+#include "tuk/error_context.h"
 #include <stdbool.h>
 
 void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
@@ -95,7 +95,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 Here is starter template for an error handling function.
 
 ```c
-#include "util/can_wrapper.h"
+#include "tuk/can_wrapper.h"
 
 void on_error_occured(CANWrapper_ErrorInfo error_info)
 {
@@ -122,7 +122,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 ### Create & Send a CAN Message
 
 ```c
-#include "util/can_wrapper.h"
+#include "tuk/can_wrapper.h"
 #include <stdbool.h>
 
 bool Report_PCB_Temp()
