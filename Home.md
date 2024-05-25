@@ -19,7 +19,7 @@ To get started with TUK, you can follow these simple steps:
 
 1. [Installation](#installation)
 2. [Basic Usage](#usage)
-3. [Included Modules](#included-modules)
+3. [Features](#features)
 
 ## Installation
 
