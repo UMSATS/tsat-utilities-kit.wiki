@@ -10,7 +10,7 @@ Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! TUK is aimed 
 2. [Installation](#installation)
 3. [Updating](#updating)
 4. [Usage](#usage)
-5. [Included Modules](#included-modules)
+5. [Features](#features)
 6. [Support](#support)
 
 ## Getting Started
@@ -100,7 +100,7 @@ Each included module has its own usage guide. You can find links below:
 
 - [CAN Wrapper Module Usage Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Usage-Guide)
 
-## Included Modules
+## Features
 
 - **CAN Wrapper Module**: This module wraps a simpler interface around HAL's CAN interface for sending & receiving messages onboard the TSAT satellite.
 
