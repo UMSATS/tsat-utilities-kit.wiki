@@ -74,6 +74,8 @@ git submodule foreach git pull origin master
 
 Now you can include the kit in your code by using `#include "util/util.h"`, or by including individual modules separately via a `util/XXXX.h` path.
 
+Note that most modules require initialisation before use. Refer to the module's usage guide for more info.
+
 Here's some example code using the CAN Wrapper Module:
 
 ```c
