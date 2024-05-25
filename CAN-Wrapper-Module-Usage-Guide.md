@@ -88,7 +88,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 }
 ```
 
-> Note: As of March 17th, the "Error Context" utility has not yet been released due to my busy schedule. If you don't have it, you can either ignore the error reporting code completely or implement a simplified version of it yourself. I recommend waiting however, since it will be coming very soon!
+> ⚠️ Note: As of March 17th, the "Error Context" utility has not yet been released due to my busy schedule. If you don't have it, you can either ignore the error reporting code completely or implement a simplified version of it yourself. I recommend waiting however, since it will be coming very soon!
 
 ## Handling Errors
 
