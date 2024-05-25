@@ -48,7 +48,7 @@ All you need is any old STM32 project!
     git push origin main
     ```
 
- > :warning: Note that the CAN Wrapper Module requires additional steps to install since you need to enable CAN and TIM16 in your project settings before use. For detailed instructions, visit the [CAN Wrapper Installation Guide](https://github.com/UMSATS/can-wrapper-module/tree/main).
+ > :warning: Note that the CAN Wrapper Module requires additional steps to install since you need to enable CAN and TIM16 in your project settings before use. For detailed instructions, visit the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide).
 
 ## Usage
 
