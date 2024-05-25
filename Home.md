@@ -105,12 +105,13 @@ Each included module has its own usage guide. You can find links below:
 ## Features
 
 - **CAN Wrapper Module**: This module wraps a simpler interface around HAL's CAN interface for sending & receiving messages onboard the TSAT satellite.
+- **Error Context Module**: Provides a set of tools for recording errors into a buffer, so they can be reported to CDH. A usage guide is coming soon.
+- **log.h**: defines `LOG_INFO`, `LOG_WARN`, and `LOG_ERROR` macros to print to standard output in a clean way. A usage guide is coming soon.
 
-More modules are coming soon!
+More things are coming soon!
 
- - **Error Context Module**
- - **Program Loader Module**
- - **Debug Module**
+ - **Program Loader**
+ - **assert.h**
  - **Flash Module**
 
 ## Support
