@@ -1,0 +1,92 @@
+# Welcome to the TSAT Utilities Kit Wiki!
+
+## Overview
+
+Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! TUK is aimed at streamlining some common operations performed across subsystems. Here, you’ll find comprehensive documentation to help you get started with the kit and understand its features.
+
+## Table of Contents
+
+1. [Getting Started](#getting-started)
+2. [Installation](#installation)
+3. [Usage](#usage)
+4. [Included Modules](#included-modules)
+7. [Support](#support)
+
+## Getting Started
+
+To get started with TUK, you can follow these simple steps:
+
+1. [Installation](#installation)
+2. [Basic Usage](#usage)
+3. [Exploring Features](#features)
+
+## Installation
+
+### Prerequisites
+
+All you need is any old STM32 project!
+
+### Steps
+
+1. Navigate to your project folder in your terminal:
+    ```bash
+    cd your/project/path
+    ```
+2. Add this repository as a submodule into your `Drivers/` folder:
+    ```bash
+    git submodule add https://github.com/UMSATS/tsat-utilities-kit Drivers/tsat-utilities-kit
+    ```
+3. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`.
+4. Leave all configurations selected and hit `OK`.
+5. Go back to your terminal and commit the changes:
+    ```bash
+    git add Drivers/tsat-utilities-kit
+    git commit -m "Add TSAT Utilities Kit Submodule"
+    ```
+6. Push to the remote repository
+    ```bash
+    git push origin main
+    ```
+
+ > :warning: Note that the CAN Wrapper Module requires additional steps to install since you need to enable CAN and TIM16 in your project settings before use. For detailed instructions, visit the [CAN Wrapper Installation Guide](https://github.com/UMSATS/can-wrapper-module/tree/main).
+
+## Usage
+
+Now you can include the kit in your code by using `#include "util/util.h"`, or by including individual modules separately via a `util/XXXX.h` path.
+
+Here's some example code using the CAN Wrapper Module:
+
+```c
+#include "util/can_wrapper.h"
+#include <stdbool.h>
+
+bool Report_PCB_Temp()
+{
+	uint16_t temp;
+	bool success = TMP235_Read_Temp(&temp);
+	if (success)
+	{
+		CANMessage my_msg;
+		my_msg.cmd = CMD_CDH_PROCESS_PCB_TEMP;
+		SET_ARG(my_msg, 0, temp);
+		CANWrapper_Transmit(NODE_CDH, &my_msg);
+	}
+
+	return success;
+}
+```
+
+## Included Modules
+
+- **CAN Wrapper Module**: This module wraps a simpler interface around HAL's CAN interface for sending & receiving messages onboard the TSAT satellite.
+
+More modules are coming soon!
+
+ - **Error Context Module**
+ - **Program Loader Module**
+ - **Debug Module**
+ - **Flash Module**
+
+## Support
+
+If you encounter any issues or have any questions, contact me at logan.furedi@umsats.ca. If you find a bug, feel free to open an [issue](https://github.com/UMSATS/tsat-utilities-kit/issues) on GitHub.
