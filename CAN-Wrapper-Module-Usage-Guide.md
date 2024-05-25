@@ -44,7 +44,7 @@ CANWrapper_Init(wc_init);
 Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error context utility to catch errors when they occur.
 
 ```c
-#include "can_wrapper.h"
+#include "util/can_wrapper.h"
 #include "util/error_context.h"
 #include <stdbool.h>
 
@@ -95,7 +95,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 Here is starter template for an error handling function.
 
 ```c
-#include "can_wrapper.h"
+#include "util/can_wrapper.h"
 
 void on_error_occured(CANWrapper_ErrorInfo error_info)
 {
@@ -122,7 +122,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 ### Create & Send a CAN Message
 
 ```c
-#include "can_wrapper.h"
+#include "util/can_wrapper.h"
 #include <stdbool.h>
 
 bool Report_PCB_Temp()
@@ -179,7 +179,7 @@ See `can_message.h` for the full structure definition.
 
 ## Tips 'n' Tricks
 
- - To quickly search for commands in the code editor, type the name of a prefix (e.g. one of `CMD_PLD`, `CMD_ACDS`, `CMD_PWR`, or `CMD_CDH`) and press `Ctrl + Space`. You'll then be greeted with a list of matching commands. (assuming you've included `can_wrapper.h`)
+ - To quickly search for commands in the code editor, type the name of a prefix (e.g. one of `CMD_PLD`, `CMD_ACDS`, `CMD_PWR`, or `CMD_CDH`) and press `Ctrl + Space`. You'll then be greeted with a list of matching commands. (assuming you've included `util/can_wrapper.h`)
  - If you haven't already, check out the [Command Reference for TSAT-7](https://docs.google.com/spreadsheets/d/1o90k0nbOKp7gOJZohCGgkKvFZ3N4jlzd4gb5Lt9xrjw/edit#gid=1728821240) to read up on the expected format of each command. Ensuring the format you send is correct is important, as otherwise the data received may be incorrect or it might be cut off.
 
 ## Additional Reading
