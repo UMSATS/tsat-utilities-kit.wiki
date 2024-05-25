@@ -41,7 +41,7 @@ CANWrapper_Init(wc_init);
 
 ## Receiving Messages
 
-Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error context utility to catch errors when they occur.
+Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error context utility to catch errors when they occur. If you wish to use the error context module you must initialise it first.
 
 ```c
 #include "tuk/can_wrapper.h"
