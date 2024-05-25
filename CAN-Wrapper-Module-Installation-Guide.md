@@ -1,5 +1,3 @@
-# CAN Wrapper Module Installation Guide
-
 Welcome to the **CAN Wrapper Module** installation guide. This guide will walk you through the process of setting up CAN Wrapper Module for your STM32 project.
 
 ## Step-by-Step Installation
