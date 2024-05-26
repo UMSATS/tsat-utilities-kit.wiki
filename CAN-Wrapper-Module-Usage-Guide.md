@@ -102,7 +102,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 	case CAN_WRAPPER_ERROR_TIMEOUT:
 	{
 		// your call to CANWrapper_Transmit failed to invoke an Acknowledge message
-		// in your target recipient. Or, the ACK message didn't reach you.
+		// in your target recipient. Or, the ACK message simply didn't reach you.
 		// This was detected as a timeout event.
 		// Here you can resolve the issue as appropriate.
 
