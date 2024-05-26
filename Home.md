@@ -101,6 +101,7 @@ bool Report_PCB_Temp()
 Each included module has its own usage guide. You can find links below:
 
 - [CAN Wrapper Module Usage Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Usage-Guide)
+- [Error Tracker Usage Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/Error-Tracker-Usage-Guide)
 
 ## Features
 
