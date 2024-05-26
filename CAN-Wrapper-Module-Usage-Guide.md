@@ -41,17 +41,17 @@ CANWrapper_Init(wc_init);
 
 ## Receiving Messages
 
-Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error context utility to catch errors when they occur. If you wish to use the error context module you must initialise it first.
+Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error tracker utility to record errors when they occur. If you wish to use the error tracker you must initialise it first (not shown here).
 
 ```c
 #include "tuk/can_wrapper.h"
-#include "tuk/error_context.h"
+#include "tuk/error_tracker.h"
 #include <stdbool.h>
 
 void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 {
 	ErrorBuffer error_buffer; // stores command errors.
-	ErrorContext_Push_Buffer(&error_buffer); // push to the top of the buffer stack.
+	ErrorTracker_Push_Buffer(&error_buffer); // push to the top of the buffer stack.
 
 	switch (msg.cmd)
 	{
@@ -84,7 +84,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		CANWrapper_Transmit(NODE_CDH, &error_report);
 	}
 
-	ErrorContext_Pop_Buffer();
+	ErrorTracker_Pop_Buffer();
 }
 ```
 
