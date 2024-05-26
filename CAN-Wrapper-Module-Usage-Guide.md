@@ -70,7 +70,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 	default:
 	{
 		// unrecognized command.
-		PUSH_ERROR(ERROR_UNKNOWN_COMMAND, msg.cmd);
+		PUT_ERROR(ERROR_UNKNOWN_COMMAND, msg.cmd);
 		break;
 	}
 	}
