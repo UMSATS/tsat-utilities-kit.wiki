@@ -99,16 +99,16 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 {
 	switch (error_info.error)
 	{
-		case CAN_WRAPPER_ERROR_TIMEOUT:
-		{
-			// your transmission attempt timed out.
-			// Here you can resolve the issue as appropriate.
+	case CAN_WRAPPER_ERROR_TIMEOUT:
+	{
+		// your transmission attempt timed out.
+		// Here you can resolve the issue as appropriate.
 
-			// You can re-send the message to the intended recipient like so.
-			CANWrapper_Transmit(error.recipient, &error.msg);
+		// You can re-send the message to the intended recipient like so.
+		CANWrapper_Transmit(error.recipient, &error.msg);
 
-			break;
-		}
+		break;
+	}
 	}
 }
 ```
