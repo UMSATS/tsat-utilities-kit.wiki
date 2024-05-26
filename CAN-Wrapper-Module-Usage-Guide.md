@@ -90,7 +90,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 
 ## Handling Errors
 
-Here is starter template for an error handling function.
+Here is starter template for an error handling function. Currently, the only type of error that is reported is a timeout event.
 
 ```c
 #include "tuk/can_wrapper.h"
@@ -101,10 +101,15 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 	{
 	case CAN_WRAPPER_ERROR_TIMEOUT:
 	{
-		// your transmission attempt timed out.
+		// your call to CANWrapper_Transmit failed to invoke an Acknowledge message
+		// in your target recipient. Or, the ACK message didn't reach you.
+		// This was detected as a timeout event.
 		// Here you can resolve the issue as appropriate.
 
-		// You can re-send the message to the intended recipient like so.
+		// You may want to run a check to see if it's still a good idea to resend
+		// your message.
+
+		// If all is well, you can re-send the message to the intended recipient like so:
 		CANWrapper_Transmit(error.recipient, &error.msg);
 
 		break;
