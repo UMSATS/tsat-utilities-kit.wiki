@@ -16,7 +16,7 @@ The CAN Wrapper Module simplifies CAN message handling on the TSAT satellite by 
 
 ## Initialisation
 
-This driver uses a flexible **callback** approach to handle events such as incoming messages and communication errors.
+This module uses a flexible **callback** approach to handle events such as incoming messages and communication errors.
 
 The  `CANWrapper_InitTypeDef` structure contains many settings that tune the module to your needs.
 
