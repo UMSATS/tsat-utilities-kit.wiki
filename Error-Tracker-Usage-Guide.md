@@ -58,7 +58,7 @@ int main()
 
 ### The Buffer Stack
 
-As mentioned in [Overview](#overview), the Error Tracker can manage multiple buffers at once. Using multiple buffers will be necessary so as to not mangle your error data, in cases where service routines can interrupt the flow of your program and create errors of their own.
+As mentioned in [Overview](#overview), the Error Tracker can manage multiple buffers at once. Using multiple buffers will be necessary so as to not mangle your error data in cases where service routines can interrupt the flow of your program and create errors of their own.
 
 Buffers are managed in a stack-based system. At the bottom is the default error buffer. Additional buffers can be pushed and popped off the stack, and only the top buffer is treated as the active buffer.
 
