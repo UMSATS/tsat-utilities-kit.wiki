@@ -171,7 +171,7 @@ GET_ARG(msg, 0, single_byte); // retrieves byte 0 in the message body.
 GET_ARG(msg, 0, four_bytes);  // retrieves bytes 0-3 in the message body.
 ```
 
-It's recommended to use the `SET_ARG` and `GET_ARG` macros to set and get command arguments since it will make your code more resilient to breaking changes in later updates.
+It's recommended to use the `SET_ARG` and `GET_ARG` macros to set and get command arguments since it not only makes your code more human-readable, but it will also ensure your code is resilient against potentially breaking changes to the `CANMessage` structure in future updates.
 
 See `can_message.h` for the full structure definition.
 
