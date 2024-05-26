@@ -70,13 +70,13 @@ ErrorTracker_Init(&s_default_error_buffer);
 // current stack: [ default >
 
 ErrorBuffer local_buffer;
-ErrorTracker_PushBuffer(&local_buffer);
+ErrorTracker_Push_Buffer(&local_buffer);
 
 // current stack: [ default, local >
 
 PUT_ERROR(ERROR_UNKNOWN_COMMAND); // gets placed into local_buffer
 
-ErrorTracker_PopBuffer();
+ErrorTracker_Pop_Buffer();
 
 // current stack: [ default >
 ```
