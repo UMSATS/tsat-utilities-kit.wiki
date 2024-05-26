@@ -5,7 +5,8 @@ Welcome to the **Error Tracker** usage guide. This guide will walk you through h
 1. [Overview](#overview)
 2. [Initialisation](#initialisation)
 3. [Basic Usage](#basic-usage)
-4. [Pitfalls](#pitfalls)
+4. [The Buffer Stack](#the-buffer-stack)
+5. [Pitfalls](#pitfalls)
 
 ## Overview
 
@@ -26,12 +27,60 @@ static ErrorBuffer s_default_error_buffer;
 
 int main()
 {
-	ErrorTracker_Init(&s_default_error_buffer)
+	ErrorTracker_Init(&s_default_error_buffer);
 }
 ```
 
 ## Basic Usage
 
+### Saving Errors
+
 To save an error to the current buffer, make a call to `PUT_ERROR` with the error code of your choice. Optionally, you may include additional diagnostic information; but be wary, there are caveats to this as described in [Pitfalls](#pitfalls)!
 
+```c
+#include "tuk/error_tracker.h"
+
+int main()
+{
+	ErrorTracker_Init(&s_default_error_buffer);
+
+	// current buffer: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
+	
+	PUT_ERROR(ERROR_UNKNOWN_COMMAND);
+
+	// current buffer: [0x15, 0x00, 0x00, 0x00, 0x00, 0x00]
+
+	PUT_ERROR(ERROR_UNKNOWN_COMMAND, 0x0A);
+
+	// current buffer: [0x15, 0x15, 0x0A, 0x00, 0x00, 0x00]
+}
+```
+
+### The Buffer Stack
+
+As mentioned in [Overview](#overview), the Error Tracker can manage multiple buffers at once. Using multiple buffers will be necessary so as to not mangle your error data, in cases where service routines can interrupt the flow of your program and create errors of their own.
+
+Buffers are managed in a stack-based system. At the bottom is the default error buffer. Additional buffers can be pushed and popped off the stack, and only the top buffer is treated as the active buffer.
+
+Use the `ErrorTracker_Push_Buffer` and `ErrorTracker_Pop_Buffer` functions to do this.
+
+```c
+ErrorTracker_Init(&s_default_error_buffer);
+
+// current stack: [ default >
+
+ErrorBuffer local_buffer;
+ErrorTracker_PushBuffer(&local_buffer);
+
+// current stack: [ default, local >
+
+PUT_ERROR(ERROR_UNKNOWN_COMMAND); // gets placed into local_buffer
+
+ErrorTracker_PopBuffer();
+
+// current stack: [ default >
+```
+
 ## Pitfalls
+
+(WIP)
