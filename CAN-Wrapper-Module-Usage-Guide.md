@@ -147,7 +147,7 @@ The `CANMessage` type has three fields:
  - `.body`: the arguments of the command
  - `.data`: the entire message (including command ID & body)
 
-The `data` field occupies the same section in memory as the other two. Therefore, any change to `cmd` or `body` will reflect in `data`, and vice-versa. Think of `msg.data` as a shorthand for 	`(uint8_t*)msg`.
+The `data` field occupies the same section in memory as the other two. Therefore, any change to `cmd` or `body` will reflect in `data`, and vice-versa. Think of `msg.data` as a shorthand for 	`(uint8_t*)msg`. (that is literally what it is)
 
 ```c
 CANMessage msg;
