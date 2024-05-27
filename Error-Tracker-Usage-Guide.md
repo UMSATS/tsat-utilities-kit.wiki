@@ -131,6 +131,6 @@ void Report_Errors()
 }
 ```
 
-### Inconsistent Error Data
+### Inconsistent Error Format
 
 (WIP)
