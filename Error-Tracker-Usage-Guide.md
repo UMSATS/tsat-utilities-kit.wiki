@@ -46,15 +46,15 @@ int main()
 {
 	ErrorTracker_Init(&s_default_error_buffer);
 
-	// current buffer: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
+	// current buffer: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
 	
 	PUT_ERROR(ERR_CAN_WRAPPER_INIT);
 
-	// current buffer: [0x02, 0x00, 0x00, 0x00, 0x00, 0x00]
+	// current buffer: [0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
 
 	PUT_ERROR(ERR_UNKNOWN_COMMAND, 0x0A);
 
-	// current buffer: [0x02, 0x01, 0x0A, 0x00, 0x00, 0x00]
+	// current buffer: [0x02, 0x01, 0x0A, 0x00, 0x00, 0x00, 0x00]
 }
 ```
 
@@ -157,3 +157,9 @@ void Report_Errors()
 ### Inconsistent Error Formatting
 
 Consistency is key when recording errors. Ensure that all `PUT_ERROR` calls follow a consistent format when including any additional diagnostic information. Inconsistent formatting can lead to confusion and make debugging more difficult. There are no hard rules for how you should format errors, just ensure that each error code is being used consistently.
+
+### Buffer Overflows
+
+An error buffer only has capacity for 7 bytes of individual items. This is due to CAN only supporting 8 bytes of data being sent at once. Therefore, you have to be judicious with what you choose to store.
+
+If this limitation becomes overbearing, I may consider implementing an automated reporting system of some kind to deal with overflows.
