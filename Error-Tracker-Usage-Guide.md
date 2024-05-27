@@ -36,7 +36,7 @@ int main()
 
 ### Saving Errors
 
-To save an error to the current buffer, make a call to `PUT_ERROR` with the error code of your choice (See [Error Codes](#error-codes)). Optionally, you may include additional diagnostic information; but be wary, there are caveats to this as described in [Pitfalls](#pitfalls)!
+To save an error to the current buffer, make a call to `PUT_ERROR` with the error code of your choice (See [Error Codes](#error-codes)). Optionally, you may include additional diagnostic information; but be wary, there are caveats to this as described in [Pitfalls](#inconsistent-error-formatting)!
 
 ```c
 #include "tuk/error_tracker.h"
@@ -131,6 +131,6 @@ void Report_Errors()
 }
 ```
 
-### Inconsistent Error Format
+### Inconsistent Error Formatting
 
 (WIP)
