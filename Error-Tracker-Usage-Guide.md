@@ -138,3 +138,7 @@ void Report_Errors()
 ### Inconsistent Error Formatting
 
 (WIP)
+
+### Buffer Overflows
+
+(WIP)
