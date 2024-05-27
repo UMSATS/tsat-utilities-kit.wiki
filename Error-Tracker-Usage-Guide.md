@@ -14,7 +14,7 @@ The Error Tracker fulfills a very valuable function: it keeps track of errors du
 
 The main mechanic of the Error Tracker is to append an error code to the end of a small buffer. This is what occurs when you invoke `PUT_ERROR`. As you do this, the number of error codes stored grows; that is, until either you clear it or the buffer overflows.
 
-The Error Tracker can maintain one or multiple buffers at one time. Making use of multiple buffers is critical in situations where the flow of your code can be interrupted by a service routine.
+The Error Tracker can manage one or multiple buffers at one time. Making use of multiple buffers can help isolate errors to certain areas of your code, and becomes critical in situations where the flow of your code can be interrupted by a service routine.
 
 ## Initialisation
 
