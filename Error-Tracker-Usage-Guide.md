@@ -99,15 +99,13 @@ To make the most effective use of the Error Tracker, follow these best practices
 
 1. **Initialize Early**: The Error Tracker should be one of the first things you initialise (after HAL's initialisation segment). This will guarantee that any errors occurring during initialization are captured.
 
-2. **Use Specific Buffers for Critical Sections**: For critical sections of your code, especially those dealing with hardware interfaces or time-sensitive operations, use specific error buffers. This practice helps in isolating errors to specific parts of your program, making debugging easier.
+2. **Regularly Check and Clear Buffers**: Periodically check and clear error buffers. This practice helps in keeping the buffer sizes manageable and ensures that new errors are not missed due to buffer overflows.
 
-3. **Regularly Review and Clear Buffers**: Periodically check and clear error buffers. This practice helps in keeping the buffer sizes manageable and ensures that new errors are not missed due to buffer overflows.
+3. **Document Custom Error Codes**: When adding custom error codes, document their purpose in the error list file. This helps other programmers understand and use these codes correctly.
 
-4. **Document Custom Error Codes**: When adding custom error codes, document their purpose in the error list file. This helps other programmers understand and use these codes correctly.
+4. **Consistent Error Handling**: Follow a consistent pattern for error handling throughout your codebase. This includes the use of `PUT_ERROR` and any additional diagnostic information.
 
-5. **Consistent Error Handling**: Follow a consistent pattern for error handling throughout your codebase. This includes the use of `PUT_ERROR` and any additional diagnostic information.
-
-6. **Avoid Overusing Error Codes**: Store error data judiciously. Overuse can lead to overflown buffers and some information may be lost.
+5. **Avoid Overuse**: Store error data judiciously. Overuse can lead to overflown buffers and some information may be lost.
 
 ## Pitfalls
 
