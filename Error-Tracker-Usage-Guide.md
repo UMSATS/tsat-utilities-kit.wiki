@@ -130,3 +130,7 @@ void Report_Errors()
 	}
 }
 ```
+
+### Inconsistent Error Data
+
+(WIP)
