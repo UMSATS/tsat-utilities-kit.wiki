@@ -90,7 +90,7 @@ The `error_tracker/errors/` folder contains the full list of error codes categor
 
 ### Custom Errors
 
-You may add custom error codes for your subsystem in the corresponding file. If the error is common enough, such as if it corresponds to a common HAL function, you may add it to the `common.txt` file. Keep in mind however, you should insert the new error on a new line **at the end** of the file. This is to minimize fluctuation in error code values.
+You may add custom error codes for your subsystem in the corresponding file. If the error is common enough, such as if it corresponds to a common HAL function, you may add it to the `common.txt` file. Keep in mind however, you should insert the new error on a new line *at the end* of the file. This is to minimize fluctuation in error code values.
 
 ## Pitfalls
 
