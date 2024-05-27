@@ -90,4 +90,43 @@ The `error_tracker/errors/` folder contains the full list of error codes categor
 
 ## Pitfalls
 
-(WIP)
+### Interrupt Service Routines
+
+There is a very subtle edge case that you must be aware of if you are to record errors in a service routine. Any routine that can interrupt the flow of your program that has code in it and that could potentially invoke `PUT_ERROR` must have a dedicated error buffer. This is to protect the integrity of your error data.
+
+Below is an example of good practice with service routines and error buffers:
+
+```c
+#include "tuk/error_tracker.h"
+
+static ErrorBuffer s_tim2_error_buffer;
+
+// HAL callback for timers. This is called by an interrupt service routine.
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+	if (htim == &htim2)
+	{
+		ErrorTracker_Push_Buffer(&s_tim2_error_buffer);
+
+		// Your code here...
+
+		// Oops!
+		PUT_ERROR(ERR_ADC_GET_VALUE)
+
+		ErrorTracker_Pop_Buffer();
+	}
+}
+
+// called in your main loop somewhere...
+void Report_Errors()
+{
+	if (ErrorBuffer_Has_Error(&s_tim2_error_buffer))
+	{
+		CANMessage error_report;
+		error_report.cmd = CMD_CDH_PROCESS_ERROR;
+		SET_ARG(error_report, 0, error_buffer); // syntax: SET_ARG(msg, byte #, input var)
+
+		CANWrapper_Transmit(NODE_CDH, &error_report);
+	}
+}
+```
