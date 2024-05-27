@@ -95,13 +95,27 @@ You may add custom error codes for your subsystem in the corresponding file. If 
 
 ## Best Practices
 
-(WIP)
+To make the most effective use of the Error Tracker, follow these best practices:
+
+1. **Initialize Early**: Ensure that the Error Tracker is initialized early in your program's execution. This will guarantee that any errors occurring during initialization are captured.
+
+2. **Use Specific Buffers for Critical Sections**: For critical sections of your code, especially those dealing with hardware interfaces or time-sensitive operations, use specific error buffers. This practice helps in isolating errors to specific parts of your program, making debugging easier.
+
+3. **Regularly Review and Clear Buffers**: Periodically check and clear error buffers. This practice helps in keeping the buffer sizes manageable and ensures that new errors are not missed due to buffer overflows.
+
+4. **Document Custom Error Codes**: When adding custom error codes, document their purpose in the error list file. This helps other programmers understand and use these codes correctly.
+
+5. **Consistent Error Handling**: Follow a consistent pattern for error handling throughout your codebase. This includes the use of `PUT_ERROR` and any additional diagnostic information.
+
+6. **Avoid Overusing Error Codes**: Use error codes judiciously. Overuse can lead to cluttered buffers and make it difficult to identify significant issues.
 
 ## Pitfalls
 
 ### Interrupt Service Routines
 
-There is a very subtle edge case that you must be aware of if you are to record errors in a service routine. Any routine that can interrupt the flow of your program that has code in it and that could potentially invoke `PUT_ERROR` must have a dedicated error buffer. This is to protect the integrity of your error data.
+Interrupt service routines (ISRs) can disrupt the flow of your program. Any ISR that calls `PUT_ERROR` must use a dedicated error buffer. This ensures that the main program's error buffer remains intact and prevents data corruption.
+
+This is a very subtle edge case that you must be aware of.
 
 Below is an example of good practice with service routines and error buffers:
 
@@ -142,7 +156,7 @@ void Report_Errors()
 
 ### Inconsistent Error Formatting
 
-(WIP)
+Consistency is key when recording errors. Ensure that all `PUT_ERROR` calls follow a consistent format, including any additional diagnostic information. Inconsistent formatting can lead to confusion and make debugging more difficult.
 
 ### Buffer Overflows
 
