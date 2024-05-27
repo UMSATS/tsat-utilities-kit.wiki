@@ -47,11 +47,11 @@ int main()
 
 	// current buffer: [0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
 	
-	PUT_ERROR(ERROR_UNKNOWN_COMMAND);
+	PUT_ERROR(ERR_UNKNOWN_COMMAND);
 
 	// current buffer: [0x15, 0x00, 0x00, 0x00, 0x00, 0x00]
 
-	PUT_ERROR(ERROR_UNKNOWN_COMMAND, 0x0A);
+	PUT_ERROR(ERR_UNKNOWN_COMMAND, 0x0A);
 
 	// current buffer: [0x15, 0x15, 0x0A, 0x00, 0x00, 0x00]
 }
@@ -75,7 +75,7 @@ ErrorTracker_Push_Buffer(&local_buffer);
 
 // current stack: [ default, local >
 
-PUT_ERROR(ERROR_UNKNOWN_COMMAND); // gets placed into local_buffer
+PUT_ERROR(ERR_UNKNOWN_COMMAND); // gets placed into local_buffer
 
 ErrorTracker_Pop_Buffer();
 
