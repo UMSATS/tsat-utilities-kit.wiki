@@ -2,7 +2,7 @@ Welcome to the CAN Wrapper Module usage guide. This guide will walk you through 
 
 ## Table of Contents
 
-1. [What Does This Module Do?](#what-does-this-module-do)
+1. [Overview](#what-does-this-module-do)
 2. [Initialisation](#initialisation)
 3. [Receiving Messages](#receiving-messages)
 4. [Handling Errors](#handling-errors)
@@ -10,9 +10,9 @@ Welcome to the CAN Wrapper Module usage guide. This guide will walk you through 
 6. [Tips 'n' Tricks](#tips-n-tricks)
 7. [Additional Reading](#additional-reading)
 
-## What Does This Module Do?
+## Overview
 
-The CAN Wrapper Module simplifies CAN message handling on the TSAT satellite by providing an easy-to-use interface that abstracts our custom protocol. With this module, all of our subsystems can seamlessly communicate in a standardized and clean manner.
+The CAN Wrapper Module simplifies CAN message handling on the TSAT satellite by providing an easy-to-use interface that abstracts our custom protocol. Note that CAN Wrapper Module is not a replacement for HAL's existing CAN interface. Rather, the CAN Wrapper Module *wraps* the HAL interface with a much cleaner, and simpler one so that all of our subsystems can seamlessly communicate in a standardized and effective manner.
 
 ## Initialisation
 
