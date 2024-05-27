@@ -1,4 +1,4 @@
-Welcome to the **Error Tracker** usage guide. This guide will walk you through how to use the Error Tracker Module with examples.
+Welcome to the **Error Tracker Usage Guide**. This guide will walk you through how to use the Error Tracker Module with examples.
 
 ## Table of Contents
 
