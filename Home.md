@@ -109,7 +109,7 @@ Each included module has its own usage guide. You can find links below:
 
 - **CAN Wrapper Module**: This module wraps a simpler interface around HAL's CAN interface for sending & receiving messages onboard the TSAT satellite.
 - **Error Tracker**: For recording errors into a buffer, so they can be reported to CDH.
-- **log.h**: defines `LOG_INFO`, `LOG_WARN`, and `LOG_ERROR` macros to print to standard output in a clean way. A usage guide is coming soon.
+- **Debug Module**: Contains debugging utilities, such as the `LOG_INFO`, `LOG_WARN`, and `LOG_ERROR` macros. A usage guide is coming soon.
 
 More things are coming soon!
 
