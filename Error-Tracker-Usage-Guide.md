@@ -124,9 +124,9 @@ void Report_Errors()
 	{
 		CANMessage error_report;
 		error_report.cmd = CMD_CDH_PROCESS_ERROR;
-		SET_ARG(error_report, 0, error_buffer); // syntax: SET_ARG(msg, byte #, input var)
+		SET_ARG(error_report, 0, s_tim2_error_buffer); // syntax: SET_ARG(msg, byte #, input var)
 
-		CANWrapper_Transmit(NODE_CDH, &error_report);
+		CANWrapper_Transmit(NODE_CDH, &s_tim2_error_report);
 	}
 }
 ```
