@@ -162,4 +162,4 @@ Consistency is key when recording errors. Ensure that all `PUT_ERROR` calls foll
 
 An error buffer only has capacity for 7 bytes of individual items. This is due to CAN only supporting 8 bytes of data being sent at once. Therefore, you have to be judicious with what you choose to store.
 
-If this limitation becomes overbearing, I may consider implementing an automated reporting system of some kind to deal with overflows.
+If this limitation proves too restrictive, I may consider implementing an automated reporting system of some kind to deal with overflows.
