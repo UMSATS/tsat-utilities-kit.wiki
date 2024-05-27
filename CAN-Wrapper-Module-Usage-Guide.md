@@ -14,6 +14,8 @@ Welcome to the CAN Wrapper Module usage guide. This guide will walk you through 
 
 The CAN Wrapper Module simplifies CAN message handling on the TSAT satellite by providing an easy-to-use interface that abstracts our custom protocol. Note that the CAN Wrapper Module does not replace HAL's existing CAN interface. Rather, the CAN Wrapper Module *wraps* the HAL interface with a much cleaner, and nicer one to use. It does this while automating certain tasks, such as performing timeout event checks. This makes it so that all of our subsystems can seamlessly communicate in a standardized and effective manner.
 
+Since CAN Wrapper Module interfaces with HAL CAN, you must configure CAN in your project before using it. See [CAN Wrapper Module Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide)
+
 ## Initialisation
 
 This module uses a flexible **callback** approach to handle events such as incoming messages and communication errors.
