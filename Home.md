@@ -20,7 +20,7 @@ Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! This project 
 To get started with TUK, you can follow these simple steps:
 
 1. [Installation](#installation)
-2. [Basic Usage](#usage)
+2. [Usage](#usage)
 3. [Features](#features)
 
 ## Installation
