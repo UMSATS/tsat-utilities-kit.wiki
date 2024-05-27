@@ -107,7 +107,7 @@ To make the most effective use of the Error Tracker, follow these best practices
 
 5. **Consistent Error Handling**: Follow a consistent pattern for error handling throughout your codebase. This includes the use of `PUT_ERROR` and any additional diagnostic information.
 
-6. **Avoid Overusing Error Codes**: Use error codes judiciously. Overuse can lead to cluttered buffers and make it difficult to identify significant issues.
+6. **Avoid Overusing Error Codes**: Store error data judiciously. Overuse can lead to overflown buffers and some information may be lost.
 
 ## Pitfalls
 
