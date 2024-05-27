@@ -6,7 +6,8 @@ Welcome to the **Error Tracker** usage guide. This guide will walk you through h
 2. [Initialisation](#initialisation)
 3. [Basic Usage](#basic-usage)
 4. [The Buffer Stack](#the-buffer-stack)
-5. [Pitfalls](#pitfalls)
+5. [Error Codes](#error-codes)
+6. [Pitfalls](#pitfalls)
 
 ## Overview
 
@@ -35,7 +36,7 @@ int main()
 
 ### Saving Errors
 
-To save an error to the current buffer, make a call to `PUT_ERROR` with the error code of your choice. Optionally, you may include additional diagnostic information; but be wary, there are caveats to this as described in [Pitfalls](#pitfalls)!
+To save an error to the current buffer, make a call to `PUT_ERROR` with the error code of your choice (See [Error Codes](#error-codes)). Optionally, you may include additional diagnostic information; but be wary, there are caveats to this as described in [Pitfalls](#pitfalls)!
 
 ```c
 #include "tuk/error_tracker.h"
@@ -80,6 +81,10 @@ ErrorTracker_Pop_Buffer();
 
 // current stack: [ default >
 ```
+
+## Error Codes
+
+The `error_tracker/errors/` folder contains the full list of error codes categorized by subsystem.
 
 ## Pitfalls
 
