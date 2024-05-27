@@ -86,6 +86,8 @@ ErrorTracker_Pop_Buffer();
 
 The `error_tracker/errors/` folder contains the full list of error codes categorized by subsystem.
 
+[See All Error Codes](https://github.com/UMSATS/tsat-utilities-kit/tree/main/Inc/tuk/error_tracker/errors)
+
 ## Pitfalls
 
 (WIP)
