@@ -1,4 +1,4 @@
-Welcome to the CAN Wrapper Module usage guide. This guide will walk you through how to use the CAN Wrapper Module with examples.
+Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you through how to use the CAN Wrapper Module with examples.
 
 ## Table of Contents
 
