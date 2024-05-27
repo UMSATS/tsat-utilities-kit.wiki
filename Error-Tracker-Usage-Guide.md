@@ -156,4 +156,4 @@ void Report_Errors()
 
 ### Inconsistent Error Formatting
 
-Consistency is key when recording errors. Ensure that all `PUT_ERROR` calls follow a consistent format, including any additional diagnostic information. Inconsistent formatting can lead to confusion and make debugging more difficult.
+Consistency is key when recording errors. Ensure that all `PUT_ERROR` calls follow a consistent format when including any additional diagnostic information. Inconsistent formatting can lead to confusion and make debugging more difficult. There are no hard rules for how you should format errors, just ensure that each error code is being used consistently.
