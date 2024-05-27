@@ -97,7 +97,7 @@ You may add custom error codes for your subsystem in the corresponding file. If 
 
 To make the most effective use of the Error Tracker, follow these best practices:
 
-1. **Initialize Early**: Ensure that the Error Tracker is initialized early in your program's execution. This will guarantee that any errors occurring during initialization are captured.
+1. **Initialize Early**: The Error Tracker should be one of the first things you initialise (after HAL's initialisation segment). This will guarantee that any errors occurring during initialization are captured.
 
 2. **Use Specific Buffers for Critical Sections**: For critical sections of your code, especially those dealing with hardware interfaces or time-sensitive operations, use specific error buffers. This practice helps in isolating errors to specific parts of your program, making debugging easier.
 
