@@ -42,6 +42,10 @@ To initialise CAN Wrapper, call `CANWrapper_Init` with your chosen settings (som
 CANWrapper_Init(wc_init);
 ```
 
+## Polling Events
+
+Call `CANWrapper_Poll_Messages` in your update loop to update CAN Wrapper.
+
 ## Receiving Messages
 
 Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error tracker utility to record errors when they occur. If you wish to use the error tracker you must initialise it first (not shown here).
