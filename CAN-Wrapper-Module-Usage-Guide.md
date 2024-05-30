@@ -44,7 +44,7 @@ CANWrapper_Init(wc_init);
 
 ## Polling Events
 
-Call `CANWrapper_Poll_Messages` in your main loop to update CAN Wrapper.
+Call `CANWrapper_Poll_Events` in your main loop to update CAN Wrapper.
 
 ## Receiving Messages
 
