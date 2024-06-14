@@ -95,6 +95,8 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 }
 ```
 
+> 🛟 Best Practice: Unless your best judgement says otherwise, favour hard-coding the recipient of a transmission of a type of message. This reduces the variability of behaviour in your code.
+
 ## Handling Errors
 
 Here is starter template for an error handling function. Currently, the only type of error that is reported is a timeout event.
