@@ -119,7 +119,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 		// your message.
 
 		// If all is well, you can re-send the message to the intended recipient like so:
-		CANWrapper_Transmit(error.recipient, &error.msg);
+		CANWrapper_Transmit(error_info.recipient, &error_info.msg);
 
 		break;
 	}
