@@ -5,11 +5,12 @@ Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you thro
 1. [Overview](#what-does-this-module-do)
 2. [Initialisation](#initialisation)
 3. [Polling Events](#polling-events)
-4. [Receiving Messages](#receiving-messages)
-5. [Handling Errors](#handling-errors)
-6. [Additional Examples](#additional-examples)
-7. [Tips 'n' Tricks](#tips-n-tricks)
-8. [Additional Reading](#additional-reading)
+4. [Immediate Mode](#immediate-mode)
+5. [Receiving Messages](#receiving-messages)
+6. [Handling Errors](#handling-errors)
+7. [Additional Examples](#additional-examples)
+8. [Tips 'n' Tricks](#tips-n-tricks)
+9. [Additional Reading](#additional-reading)
 
 ## Overview
 
