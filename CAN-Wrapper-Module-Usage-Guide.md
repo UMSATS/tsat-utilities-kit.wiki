@@ -74,13 +74,12 @@ Here is starter template for a message handling function. Add your specific subs
 
 ```c
 #include "tuk/can_wrapper.h"
-#include "tuk/error_tracker.h"
+
 #include <stdbool.h>
 
 void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 {
-	ErrorBuffer error_buffer; // stores command errors.
-	ErrorTracker_Push_Buffer(&error_buffer); // push to the top of the buffer stack.
+	ErrorID error = ERR_OK;
 
 	switch (msg.cmd)
 	{
@@ -92,28 +91,26 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		GET_ARG(msg, 1, power);
 
 		// perform instructed action.
-		LEDs_Set_LED(well_id, power);
+		error = LEDs_Set_LED(well_id, power);
 		break;
 	}
 	// ...
 	default:
 	{
 		// unrecognized command.
-		PUT_ERROR(ERROR_UNKNOWN_COMMAND, msg.cmd);
+		error = ERR_UNKNOWN_COMMAND;
 		break;
 	}
 	}
 
-	if (ErrorBuffer_Has_Error(&error_buffer))
+	if (error)
 	{
 		CANMessage error_report;
-		error_report.cmd = CMD_CDH_PROCESS_ERROR;
-		SET_ARG(error_report, 0, error_buffer); // syntax: SET_ARG(msg, byte #, input var)
+		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
+		error_report.body[0] = error;
 
 		CANWrapper_Transmit(NODE_CDH, &error_report);
 	}
-
-	ErrorTracker_Pop_Buffer();
 }
 ```
 
