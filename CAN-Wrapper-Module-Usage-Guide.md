@@ -4,11 +4,12 @@ Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you thro
 
 1. [Overview](#what-does-this-module-do)
 2. [Initialisation](#initialisation)
-3. [Receiving Messages](#receiving-messages)
-4. [Handling Errors](#handling-errors)
-5. [Additional Examples](#additional-examples)
-6. [Tips 'n' Tricks](#tips-n-tricks)
-7. [Additional Reading](#additional-reading)
+3. [Polling Events](#polling-events)
+4. [Receiving Messages](#receiving-messages)
+5. [Handling Errors](#handling-errors)
+6. [Additional Examples](#additional-examples)
+7. [Tips 'n' Tricks](#tips-n-tricks)
+8. [Additional Reading](#additional-reading)
 
 ## Overview
 
@@ -44,7 +45,16 @@ CANWrapper_Init(wc_init);
 
 ## Polling Events
 
-Call `CANWrapper_Poll_Events` in your main loop to update CAN Wrapper.
+Call `CANWrapper_Poll_Messages` and `CANWrapper_Poll_Errors` in your main loop to update CAN Wrapper and trigger the respective callbacks.
+
+### Immediate Mode
+
+If you need your callback to trigger immediately when a message is received by the CAN Wrapper, enable Immediate Mode. Note that `CANWrapper_Poll_Messages` is not defined nor needed in this mode.
+
+```c
+#define CWM_IMMEDIATE_MODE
+#include "tuk/can_wrapper.h"
+```
 
 ## Receiving Messages
 
