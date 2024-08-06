@@ -99,7 +99,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 			
 			Set_Environment_Active(is_active);
 			
-			envs >> 1;
+			envs = envs >> 1;
 		}
 		break;
 	}
