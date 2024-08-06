@@ -211,7 +211,7 @@ uint8_t single_byte = GET_ARG(msg, 0, uint8_t single_byte); // retrieves byte 0 
 uint32_t four_bytes = GET_ARG(msg, 0, uint32_t, four_bytes);  // retrieves bytes 0-3 in the message body.
 ```
 
-Please use the `SET_ARG` and `GET_ARG` macros instead of manually retrieving data from the message buffer. This will make your code easier to work with and provides flexibility for the developers of TUK to change underlying implementations in the future.
+Please use the `SET_ARG` and `GET_ARG` macros instead of manually accessing data from the message buffer. This will make your code easier to work with and provides flexibility for the developers of TUK to change underlying implementations in the future.
 
 See `can_message.h` for the full structure definition.
 
