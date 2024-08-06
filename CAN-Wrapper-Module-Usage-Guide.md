@@ -90,7 +90,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 	case CMD_PLD_SET_ACTIVE_ENVS: // example command.
 	{
 		// get the command arguments as defined in the command reference.
-		uint16_t envs = GET_ARG(msg, 0, uint16_t); // syntax: GET_ARG(msg, byte #, output var)
+		uint16_t envs = GET_ARG(msg, 0, uint16_t); // syntax: GET_ARG(msg, byte #, type)
 
 		// perform instructed action.
 		for (int i = 0; i < 16; i++)
