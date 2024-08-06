@@ -160,10 +160,10 @@ bool Report_PCB_Temp()
 {
 	// measure the temperature.
 	uint16_t temp;
-	bool success = TMP235_Read_Temp(&temp);
-	if (success)
+	ErrorID error = TMP235_Read_Temp(&temp);
+	if (error == ERR_OK)
 	{
-		// now send a report.
+		// now create a message for a report.
 		CANMessage msg;
 		msg.cmd = CMD_CDH_PROCESS_TELEMETRY_REPORT;
 		uint8_t tel_key = CREATE_TELEMETRY_KEY(TEL_PCB_TEMP, NODE_ADCS);
@@ -172,7 +172,21 @@ bool Report_PCB_Temp()
 		SET_ARG(msg, 2, uint8_t, 0); // packet #
 		SET_ARG(msg, 3, uint16_t, temp);
 
+		// send the message.
+		CANWrapper_Transmit(NODE_CDH, &msg);
+
 		s_sequence_num++;
+	}
+	else
+	{
+		// failed to read temperature.
+
+		// send an error report.
+		CANMessage msg;
+		msg.cmd = CMD_CDH_PROCESS_RUNTIME_ERROR;
+		SET_ARG(msg, 0, uint8_t, error);
+		SET_ARG(msg, 1, uint8_t, CONTEXT_REPORTING_PCB_TEMP);
+		CANWrapper_Transmit(NODE_CDH, &msg);
 	}
 
 	return success;
