@@ -95,9 +95,9 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		// perform instructed action.
 		for (int i = 0; i < 16; i++)
 		{
-			bool active = envs & 1;
+			bool is_active = envs & 1;
 			
-			Set_Environment(active);
+			Set_Environment_Active(is_active);
 			
 			envs >> 1;
 		}
