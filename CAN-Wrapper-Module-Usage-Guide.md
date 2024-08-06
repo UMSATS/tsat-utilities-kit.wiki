@@ -215,7 +215,7 @@ uint32_t large_number = 4294967295;
 SET_ARG(msg, 0, uint32_t, large_number);
 
 // you can access arguments in a similar way
-uint8_t single_byte = GET_ARG(msg, 0, uint8_t single_byte); // retrieves byte 0 in the message body.
+uint8_t single_byte = GET_ARG(msg, 0, uint8_t, single_byte); // retrieves byte 0 in the message body.
 uint32_t four_bytes = GET_ARG(msg, 0, uint32_t, four_bytes);  // retrieves bytes 0-3 in the message body.
 ```
 
