@@ -180,7 +180,6 @@ bool Report_PCB_Temp()
 	else
 	{
 		// failed to read temperature.
-
 		// send an error report.
 		CANMessage msg;
 		msg.cmd = CMD_CDH_PROCESS_RUNTIME_ERROR;
