@@ -74,11 +74,15 @@ Here is starter template for a message handling function. Add your specific subs
 
 ```c
 #include "tuk/can_wrapper.h"
+#include "tuk/debug.h"
 
 #include <stdbool.h>
 
 void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 {
+	DebugBuffer debug_buffer;
+	DebugLogger_Push_Buffer(&debug_buffer);
+
 	ErrorID error = ERR_OK;
 
 	switch (msg.cmd)
@@ -109,8 +113,13 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		SET_ARG(error_report, 0, uint8_t, error);
 		SET_ARG(error_report, 1, uint8_t, msg.cmd);
 
+		// copy debug data to the report.
+		memcpy(&error_report[2], debug_buffer.data, DEBUG_BUFFER_MAX);
+
 		CANWrapper_Transmit(NODE_CDH, &error_report);
 	}
+
+	DebugLogger_Pop_Buffer();
 }
 ```
 
