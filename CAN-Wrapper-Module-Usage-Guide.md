@@ -86,9 +86,8 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 	case CMD_PLD_SET_WELL_LED: // example command.
 	{
 		// get the command arguments as defined in the command reference.
-		uint8_t well_id, power;
-		GET_ARG(msg, 0, well_id); // syntax: GET_ARG(msg, byte #, output var)
-		GET_ARG(msg, 1, power);
+		uint8_t well_id = GET_ARG(msg, 0, uint8_t); // syntax: GET_ARG(msg, byte #, output var)
+		uint8_t power =   GET_ARG(msg, 1, uint8_t);
 
 		// perform instructed action.
 		error = LEDs_Set_LED(well_id, power);
@@ -107,7 +106,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 	{
 		CANMessage error_report;
 		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
-		error_report.body[0] = error;
+		SET_ARG(error_report, 0, uint8_t, error);
 
 		CANWrapper_Transmit(NODE_CDH, &error_report);
 	}
@@ -150,22 +149,30 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 
 ## Additional Examples
 
-### Create & Send a CAN Message
+### Reporting PCB Temperature to CDH
 
 ```c
 #include "tuk/can_wrapper.h"
+
 #include <stdbool.h>
 
 bool Report_PCB_Temp()
 {
+	// measure the temperature.
 	uint16_t temp;
 	bool success = TMP235_Read_Temp(&temp);
 	if (success)
 	{
-		CANMessage my_msg;
-		my_msg.cmd = CMD_CDH_PROCESS_PCB_TEMP;
-		SET_ARG(my_msg, 0, temp);
-		CANWrapper_Transmit(NODE_CDH, &my_msg);
+		// now send a report.
+		CANMessage msg;
+		msg.cmd = CMD_CDH_PROCESS_TELEMETRY_REPORT;
+		uint8_t tel_key = CREATE_TELEMETRY_KEY(TEL_PCB_TEMP, NODE_ADCS);
+		SET_ARG(msg, 0, uint8_t, tel_key);
+		SET_ARG(msg, 1, uint8_t, s_sequence_num);
+		SET_ARG(msg, 2, uint8_t, 0); // packet #
+		SET_ARG(msg, 3, uint16_t, temp);
+
+		s_sequence_num++;
 	}
 
 	return success;
@@ -192,18 +199,16 @@ msg.data[0] = CMD_CDH_PROCESS_MCU_TEMP; // another way to set command ID. (less 
 
 msg.body[0] = 'A'; // set first byte in message body. (ie. the byte after command ID)
 msg.data[1] = 'A'; // equivalent.
-SET_ARG(msg, 0, 'A'); // equivalent.
+SET_ARG(msg, 0, char, 'A'); // equivalent.
 
 // SET_ARG allows you to assign larger types to the message body very easily.
 // Warning: make sure your data is no more than 7 bytes! (56 bits)
 uint32_t large_number = 4294967295;
-SET_ARG(msg, 0, large_number)
+SET_ARG(msg, 0, uint32_t, large_number);
 
 // you can access arguments in a similar way
-uint8_t single_byte;
-uint32_t four_bytes;
-GET_ARG(msg, 0, single_byte); // retrieves byte 0 in the message body.
-GET_ARG(msg, 0, four_bytes);  // retrieves bytes 0-3 in the message body.
+uint8_t single_byte = GET_ARG(msg, 0, uint8_t single_byte); // retrieves byte 0 in the message body.
+uint32_t four_bytes = GET_ARG(msg, 0, uint32_t, four_bytes);  // retrieves bytes 0-3 in the message body.
 ```
 
 It is highly encouraged to use the `SET_ARG` and `GET_ARG` macros to set and get command arguments since it not only makes your code more human-readable, but it also ensures your code is resilient against future breaking changes to the `CANMessage` structure in the future.
