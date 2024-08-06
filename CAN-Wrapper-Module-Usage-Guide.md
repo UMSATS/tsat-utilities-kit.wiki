@@ -202,7 +202,7 @@ The `CANMessage` type has two fields:
  - `.body`: the arguments of the command
 
 ```c
-CANMessage msg;
+CANMessage msg = {0}; // Best Practice: always initialize with zeros.
 
 msg.cmd = CMD_CDH_PROCESS_HEARTBEAT;  // set command ID.
 
