@@ -107,6 +107,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		CANMessage error_report = {0};
 		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
 		SET_ARG(error_report, 0, uint8_t, error);
+		SET_ARG(error_report, 1, uint8_t, msg.cmd);
 
 		CANWrapper_Transmit(NODE_CDH, &error_report);
 	}
