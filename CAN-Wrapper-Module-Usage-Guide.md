@@ -87,14 +87,20 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 
 	switch (msg.cmd)
 	{
-	case CMD_PLD_SET_WELL_LED: // example command.
+	case CMD_PLD_SET_ACTIVE_ENVS: // example command.
 	{
 		// get the command arguments as defined in the command reference.
-		uint8_t well_id = GET_ARG(msg, 0, uint8_t); // syntax: GET_ARG(msg, byte #, output var)
-		uint8_t power =   GET_ARG(msg, 1, uint8_t);
+		uint16_t envs = GET_ARG(msg, 0, uint16_t); // syntax: GET_ARG(msg, byte #, output var)
 
 		// perform instructed action.
-		error = LEDs_Set_LED(well_id, power);
+		for (int i = 0; i < 16; i++)
+		{
+			bool active = envs & 1;
+			
+			Set_Environment(active);
+			
+			envs >> 1;
+		}
 		break;
 	}
 	// ...
