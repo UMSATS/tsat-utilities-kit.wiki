@@ -194,8 +194,8 @@ The `data` field occupies the same section in memory as the other two. Therefore
 ```c
 CANMessage msg;
 
-msg.cmd = CMD_CDH_PROCESS_PCB_TEMP;  // set command ID.
-msg.data[0] = CMD_CDH_PROCESS_MCU_TEMP; // another way to set command ID. (less legible)
+msg.cmd = CMD_CDH_PROCESS_HEARTBEAT;  // set command ID.
+msg.data[0] = CMD_CDH_PROCESS_NOTIFICATION; // another way to set command ID. (less legible)
 
 msg.body[0] = 'A'; // set first byte in message body. (ie. the byte after command ID)
 msg.data[1] = 'A'; // equivalent.
