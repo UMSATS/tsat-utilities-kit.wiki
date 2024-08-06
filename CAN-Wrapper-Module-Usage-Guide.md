@@ -104,7 +104,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 
 	if (error)
 	{
-		CANMessage error_report;
+		CANMessage error_report = {0};
 		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
 		SET_ARG(error_report, 0, uint8_t, error);
 
@@ -164,7 +164,7 @@ bool Report_PCB_Temp()
 	if (error == ERR_OK)
 	{
 		// now create a message for a report.
-		CANMessage msg;
+		CANMessage msg = {0};
 		msg.cmd = CMD_CDH_PROCESS_TELEMETRY_REPORT;
 		uint8_t tel_key = CREATE_TELEMETRY_KEY(TEL_PCB_TEMP, NODE_ADCS);
 		SET_ARG(msg, 0, uint8_t, tel_key);
@@ -181,7 +181,7 @@ bool Report_PCB_Temp()
 	{
 		// failed to read temperature.
 		// send an error report.
-		CANMessage msg;
+		CANMessage msg = {0};
 		msg.cmd = CMD_CDH_PROCESS_RUNTIME_ERROR;
 		SET_ARG(msg, 0, uint8_t, error);
 		SET_ARG(msg, 1, uint8_t, CONTEXT_REPORTING_PCB_TEMP);
