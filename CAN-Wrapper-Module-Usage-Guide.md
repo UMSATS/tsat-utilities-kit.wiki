@@ -194,24 +194,19 @@ bool Report_PCB_Temp()
 
 > 🛟 Best Practice: Unless your best judgement says otherwise, favour hard-coding the recipient of a message you are about to send. This reduces the variability of behaviour in your code.
 
-### The `CANMessage` Data Members
+### The `CANMessage` Field Members
 
-The `CANMessage` type has three fields:
+The `CANMessage` type has two fields:
 
  - `.cmd`: the command ID
  - `.body`: the arguments of the command
- - `.data`: the entire message (including command ID & body)
-
-The `data` field occupies the same section in memory as the other two. Therefore, any change to `cmd` or `body` will reflect in `data`, and vice-versa. Think of `msg.data` as a shorthand for 	`(uint8_t*)msg`. (that is literally what it is)
 
 ```c
 CANMessage msg;
 
 msg.cmd = CMD_CDH_PROCESS_HEARTBEAT;  // set command ID.
-msg.data[0] = CMD_CDH_PROCESS_NOTIFICATION; // another way to set command ID. (less legible)
 
 msg.body[0] = 'A'; // set first byte in message body. (ie. the byte after command ID)
-msg.data[1] = 'A'; // equivalent.
 SET_ARG(msg, 0, char, 'A'); // equivalent.
 
 // SET_ARG allows you to assign larger types to the message body very easily.
@@ -225,8 +220,6 @@ uint32_t four_bytes = GET_ARG(msg, 0, uint32_t, four_bytes);  // retrieves bytes
 ```
 
 Please use the `SET_ARG` and `GET_ARG` macros instead of manually accessing data from the message buffer. This will make your code easier to work with and provides flexibility for the developers of TUK to change underlying implementations in the future.
-
-See `can_message.h` for the full structure definition.
 
 ## Tips 'n' Tricks
 
