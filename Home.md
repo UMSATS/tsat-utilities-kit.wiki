@@ -4,7 +4,7 @@
 
 Welcome to the official wiki for the **TSAT Utilities Kit (TUK)**! This project is aimed at streamlining some common operations across subsystems. Here, you’ll find comprehensive documentation to help you get started with the kit and understand its features.
 
-> 🚧 Notice: This wiki is a Work in Progress. Some info will be missing. I will be updating intermittingly when I have time.
+> 🚧 This wiki is a Work in Progress. Some info will be missing. I will be updating intermittingly when I have time.
 
 ## Table of Contents
 
