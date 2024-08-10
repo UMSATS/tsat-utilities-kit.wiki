@@ -1,6 +1,6 @@
-Welcome to the **CAN Wrapper Module Installation Guide**. This guide will walk you through the process of setting up CAN Wrapper Module for your STM32 project.
+CAN Wrapper Module requires some peripherals to be enabled in order to work. In fact, you won't be able to compile your project without following the below steps.
 
-## Step-by-Step Installation
+## Step-by-Step Instructions
 
 ### 1. Configure CAN
 
@@ -32,21 +32,3 @@ To set up **TIM16**:
    - Set `Counter Period` to `5000 - 1`.
 3. Save & regenerate code.
 4. Ensure `MX_TIM16_Init();` has been generated in `main.c`
-
-### 3. Commit & Push Changes
-
-Everything should be set up correctly. All you have to do is push your changes.
-
-1. Navigate to your project folder in your terminal:
-    ```bash
-    cd your/project/path
-    ```
-2. Commit the changes (note this will commit ALL changes in your working directory):
-    ```bash
-    git add .
-    git commit -m "Complete CAN Wrapper Module Installation"
-    ```
-3. Push to the remote repository
-    ```bash
-    git push origin main
-    ```
