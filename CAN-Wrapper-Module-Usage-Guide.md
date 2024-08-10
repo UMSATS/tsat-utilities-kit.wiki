@@ -114,7 +114,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 
 	if (error)
 	{
-		CANMessage error_report = {0};
+		CANMessage error_report = {0}; // Best Practice: always initialize messages with zeros.
 		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
 		SET_ARG(error_report, 0, uint8_t, error);
 		SET_ARG(error_report, 1, uint8_t, msg.cmd);
@@ -216,7 +216,7 @@ The `CANMessage` type has two fields:
  - `.body`: the arguments of the command
 
 ```c
-CANMessage msg = {0}; // Best Practice: always initialize with zeros.
+CANMessage msg = {0}; // Best Practice: always initialize messages with zeros.
 
 msg.cmd = CMD_CDH_PROCESS_HEARTBEAT;  // set command ID.
 
