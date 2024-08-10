@@ -80,8 +80,8 @@ Here is starter template for a message handling function. Add your specific subs
 
 void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 {
-	DebugBuffer debug_buffer;
-	DebugLogger_Push_Buffer(&debug_buffer);
+	LogBuffer debug_log;
+	DebugLogger_Push_Buffer(&debug_log);
 
 	ErrorID error = ERR_OK;
 
@@ -118,9 +118,7 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
 		SET_ARG(error_report, 0, uint8_t, error);
 		SET_ARG(error_report, 1, uint8_t, msg.cmd);
-
-		// copy debug data to the report.
-		memcpy(&error_report[2], debug_buffer.data, DEBUG_BUFFER_MAX);
+		SET_ARG(error_report, 2, LogBuffer, debug_log);
 
 		CANWrapper_Transmit(NODE_CDH, &error_report);
 	}
