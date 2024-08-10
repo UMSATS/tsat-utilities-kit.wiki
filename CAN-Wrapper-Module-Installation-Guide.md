@@ -1,8 +1,6 @@
 CAN Wrapper Module requires some peripherals to be enabled in order to work. In fact, you won't be able to compile your project without following the below steps.
 
-## Step-by-Step Instructions
-
-### 1. Configure CAN
+## Configuring CAN
 
 You will need CAN set up in your STM32 project to use this module, otherwise it won't work.
 
@@ -20,7 +18,7 @@ To set up **CAN**:
 3. Save & regenerate code.
 4. Ensure `MX_CAN#_Init();` has been generated in `main.c`
 
-### 2. Configure TIM16
+## Configuring TIM16
 
 CAN Wrapper requires a dedicated timer peripheral to work.
 
