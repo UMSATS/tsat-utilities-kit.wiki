@@ -97,7 +97,8 @@ void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
 		{
 			bool is_active = envs & 1;
 			
-			Set_Environment_Active(is_active);
+			error = TCS_Set_Well_Heating(i, is_active);
+			error = LEDs_Set_Power(i, is_active);
 			
 			envs = envs >> 1;
 		}
