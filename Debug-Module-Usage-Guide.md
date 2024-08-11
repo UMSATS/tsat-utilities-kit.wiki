@@ -66,4 +66,4 @@ When you're done logging to your buffer, call `DebugLogger_Pop_Buffer`. This wil
 
 Note that pushing and popping are stack operations. The debug logger maintains a stack of log buffers, which means you can effectively designate scopes of your program to specific buffers. This is needed in ISRs to prevent corruption of the active buffer.
 
-> ⚠️ Warning: Remember that a single log buffer only stores up to 4 bytes of data. If the buffer overflows, `DebugLogger_Put` will return `false` and the data will not be recorded.
+> ⚠️ Warning: Remember that a single log buffer only stores up to 4 bytes of data. If the buffer overflows, `DebugLogger_Put` will return `false` and the data will not be recorded. For this reason, you should store data judiciously.
