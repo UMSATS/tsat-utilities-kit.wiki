@@ -51,3 +51,17 @@ The output would be:
 ## Setup
 
 In order to see your program's output, you will need to do some setup in STM32CubeIDE. [This article](https://www.codeinsideout.com/blog/stm32/swv/#swv-windows) includes step-by-step instructions on how to do that.
+
+# Debug Logger
+
+## Overview
+
+The debug logger is a useful tool for storing diagnostic information so it can later be transmitted to CDH. This data would only be used by ground station operators to debug certain problems with the system.
+
+## Basic Usage
+
+To initialise the debug logger, call `DebugLogger_Init`. Next, you will have to attach a buffer so that the debug logger has a place to put data. To do this, create a `LogBuffer` and pass it to `DebugLogger_Push_Buffer`. The passed buffer will become the active log. Any calls to `DebugLogger_Put` will append to that buffer.
+
+When you're done logging to your buffer, call `DebugLogger_Pop_Buffer`. This will detach it from the logger.
+
+Note that pushing and popping are stack operations. The debug logger maintains a stack of log buffers, which means you can effectively designate scopes of your program to specific buffers. This is needed in ISRs to prevent corruption of the active buffer.
