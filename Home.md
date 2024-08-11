@@ -108,7 +108,7 @@ Each included module has its own usage guide. You can find links below:
 ## Features
 
 - **CAN Wrapper Module**: This module wraps a simpler interface around HAL's CAN interface for sending & receiving messages onboard the TSAT satellite.
-- **Debug Module**: Contains debugging utilities, such as print macros and a logger for diagnostic purposes. A usage guide is coming soon.
+- **Debug Module**: Contains debugging utilities, such as print macros and a logger for storing diagnostic data. A usage guide is coming soon.
 
 More things are coming soon!
 
