@@ -112,7 +112,7 @@ Each included module has its own usage guide. You can find links below:
 
 More things are coming soon!
 
- - **Program Loader**
+ - **Update Installer**
  - **assert.h**
  - **Flash Module**
 
