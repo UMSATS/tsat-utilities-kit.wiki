@@ -4,8 +4,6 @@ The below instructions assume an L452RE microcontroller. But CAN Wrapper is comp
 
 ## Configuring CAN
 
-You will need CAN set up in your STM32 project to use this module, otherwise it won't work.
-
 To set up **CAN**:
 
 1. Enable the CAN1 peripheral in your `.ioc` file under `Pinout & Configuration > Connectivity`.
@@ -21,8 +19,6 @@ To set up **CAN**:
 4. Ensure `MX_CAN1_Init();` has been generated in `main.c`
 
 ## Configuring TIM16
-
-CAN Wrapper requires a dedicated timer peripheral to work.
 
 To set up **TIM16**:
 
