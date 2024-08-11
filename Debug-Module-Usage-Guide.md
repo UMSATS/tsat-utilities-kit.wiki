@@ -65,3 +65,5 @@ To initialise the debug logger, call `DebugLogger_Init`. Next, you will have to 
 When you're done logging to your buffer, call `DebugLogger_Pop_Buffer`. This will detach it from the logger.
 
 Note that pushing and popping are stack operations. The debug logger maintains a stack of log buffers, which means you can effectively designate scopes of your program to specific buffers. This is needed in ISRs to prevent corruption of the active buffer.
+
+Remember that a single log buffer only stores up to 4 bytes of data. If the buffer overflows, `DebugLogger_Put` will return `false` and the data will not be recorded.
