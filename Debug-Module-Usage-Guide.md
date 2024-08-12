@@ -14,6 +14,8 @@ These macros do a few nice things for you:
 - They include extra information for errors and warnings.
 - They can be disabled so your program is stripped of all print statements (good for optimizing).
 
+Each line that is printed will also include a *subject*, which indicates the origin of the message. You define the subject name at the top of each file that uses one of the print macros using the syntax: `#define PRINT_SUBJECT "Subject Name Here"`. Note that `PRINT_INFO`, `PRINT_ERROR`, and `PRINT_WARN` all require a subject to compile.
+
 ## Example
 
 Here's an example program using the print macros:
