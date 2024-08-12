@@ -62,7 +62,7 @@ The debug logger is a useful tool for storing diagnostic information so it can l
 
 ## Basic Usage
 
-To initialise the debug logger, call `DebugLogger_Init`. Next, you will have to attach a buffer so that the debug logger has a place to put data. To do this, create a `LogBuffer` and pass it to `DebugLogger_Push_Buffer`. The passed buffer will become the active log. Any calls to `DebugLogger_Put` will append to that buffer.
+To initialise the debug logger, call `DebugLogger_Init`. In order to use it, you will have to attach a buffer so that the debug logger has a place to put data. To do this, create a `LogBuffer` and pass it to `DebugLogger_Push_Buffer`. The passed buffer will become the active log. Any calls to `DebugLogger_Put` will append to that buffer.
 
 When you're done logging to your buffer, call `DebugLogger_Pop_Buffer`. This will detach it from the logger.
 
