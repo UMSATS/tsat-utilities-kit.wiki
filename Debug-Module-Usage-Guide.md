@@ -41,7 +41,7 @@ int main()
 }
 ```
 
-The output would be:
+The resulting output is:
 
 ```
 [Main] This is a test
