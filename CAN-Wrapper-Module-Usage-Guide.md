@@ -52,7 +52,7 @@ Because of this design choice, CAN Wrapper will not trigger your callbacks (i.e.
 
 Call `CANWrapper_Poll_Messages` to process incoming messages, and `CANWrapper_Poll_Errors` to process errors.
 
-In most cases, putting these function calls in your main loop will work well.
+In most cases, putting these function calls side-by-side in your main loop will work well.
 
 ## Immediate Mode
 
