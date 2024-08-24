@@ -70,7 +70,7 @@ Keep in mind, Immediate Mode only affects the processing of messages, not errors
 
 ## Receiving Messages
 
-Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code also makes use of the error tracker utility to record errors when they occur. If you wish to use the error tracker you must initialise it first (not shown here).
+Here is starter template for a message handling function. Add your specific subsystem's functionality as needed. Note that this code snippet also makes use of the `DebugLogger` utility to record errors when they occur. If you wish to use the debug logger you must initialise it first (not shown here).
 
 ```c
 #include "tuk/can_wrapper.h"
