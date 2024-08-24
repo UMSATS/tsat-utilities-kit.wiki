@@ -56,7 +56,7 @@ In most cases, putting these function calls side-by-side in your main loop will 
 
 ## Immediate Mode
 
-If instead, you wish to have full control over the processing of incoming messages, CAN Wrapper offers an Immediate Mode.
+If instead you wish to have full control over the processing of incoming messages, CAN Wrapper offers an Immediate Mode.
 
 In Immediate Mode, messages are directly forwarded to the `message_callback` on arrival. In this mode, it will be illegal to call `CANWrapper_Poll_Messages` as there will be no queue to poll.
 
