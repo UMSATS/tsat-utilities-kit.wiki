@@ -38,7 +38,7 @@ CANWrapper_InitTypeDef wc_init = {
 };
 ```
 
-To initialise CAN Wrapper, call `CANWrapper_Init` with your chosen settings (sometime after `MX_CAN#_Init`):
+To initialise CAN Wrapper, call `CANWrapper_Init` sometime after `MX_CAN1_Init` with your chosen settings:
 
 ```c
 CANWrapper_Init(wc_init);
