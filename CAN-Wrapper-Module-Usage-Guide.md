@@ -78,7 +78,7 @@ Here is starter template for a message handling function. Add your specific subs
 
 #include <stdbool.h>
 
-void on_message_received(CANMessage msg, NodeID sender, bool is_ack)
+void on_message_received(CANMessage msg)
 {
 	LogBuffer debug_log;
 	DebugLogger_Push_Buffer(&debug_log);
@@ -152,7 +152,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 		// your message.
 
 		// If all is well, you can re-send the message to the intended recipient like so:
-		CANWrapper_Transmit(error_info.recipient, &error_info.msg);
+		CANWrapper_Transmit(error_info.msg.recipient, &error_info.msg);
 
 		break;
 	}
@@ -209,12 +209,25 @@ bool Report_PCB_Temp()
 
 > 🛟 Best Practice: Unless your best judgement says otherwise, favour hard-coding the recipient of a message you are about to send. This reduces the variability of behaviour in your code.
 
-### The `CANMessage` Field Members
+### The `CANMessage` Type
 
-The `CANMessage` type has two fields:
+Here's the full definition of the `CANMessage` type:
 
- - `.cmd`: the command ID
- - `.body`: the arguments of the command
+```c
+typedef struct
+{
+	CmdID cmd;
+	uint8_t body[CAN_MAX_BODY_SIZE];
+	uint8_t priority;
+	NodeID sender;
+	NodeID recipient;
+	uint8_t is_ack;
+} CANMessage;
+```
+
+Note that when transmitting a message, the only two fields that matter are `.cmd` and `.body`. All other fields will be ignored.
+
+Here are some usage examples of the `CANMessage` type:
 
 ```c
 CANMessage msg = {0}; // Best Practice: always initialize messages with zeros.
