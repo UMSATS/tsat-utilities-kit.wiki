@@ -112,7 +112,7 @@ Each included module has its own usage guide. You can find links below:
 More things are coming soon!
 
  - **Update Installer**
- - **assert.h**
+ - **assert.h** for the Debug Module
  - **Flash Module**
 
 ## Support
