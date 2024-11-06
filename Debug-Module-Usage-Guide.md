@@ -2,6 +2,8 @@ The Debug module contains several tools for debugging your program.
 
 # Print Macros
 
+## Overview
+
 There are three print macros included:
 
 - `PRINT_INFO`: for printing general debug information.
@@ -55,6 +57,8 @@ The resulting output is:
 In order to see your program's output, you will need to do some setup in STM32CubeIDE. [This article](https://www.codeinsideout.com/blog/stm32/swv/#swv-windows) includes step-by-step instructions on how to do that.
 
 # Debug Logger
+
+> ❗ This section is missing an explanation of how to use the Debug Logger in your program. That will be written at a later date.
 
 ## Overview
 
