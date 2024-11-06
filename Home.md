@@ -102,12 +102,12 @@ bool Report_PCB_Temp()
 Each included module has its own usage guide. You can find links below:
 
 - [CAN Wrapper Module Usage Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Usage-Guide)
-- Debug Module Usage Guide (coming soon)
+- [Debug Module Usage Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/Debug-Module-Usage-Guide)
 
 ## Features
 
 - **CAN Wrapper Module**: This module wraps a simpler interface around HAL's CAN interface for sending & receiving messages onboard the TSAT satellite.
-- **Debug Module**: Contains debugging utilities, such as print macros and a logger for storing diagnostic data. A usage guide is coming soon.
+- **Debug Module**: Contains debugging utilities, such as print macros and a logger for storing diagnostic data.
 
 More things are coming soon!
 
