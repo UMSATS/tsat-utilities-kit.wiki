@@ -58,7 +58,7 @@ In order to see your program's output, you will need to do some setup in STM32Cu
 
 # Debug Logger
 
-> ❗ This section is missing an explanation of how to use the Debug Logger in your program. That will be written at a later date.
+> ❗ This section needs expansion. It's missing an explanation of how to use the Debug Logger in your program. That will be written at a later date.
 
 ## Overview
 
