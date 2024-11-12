@@ -13,6 +13,8 @@ To set up **CAN**:
    - In `Parameter Settings`, set `Time Quanta in Bit Segment 1` to `5 Times`.
    - In `Parameter Settings`, set `Time Quanta in Bit Segment 2` to `4 Times`.
 
+![image](https://github.com/user-attachments/assets/f9bc21c3-6a7f-4390-a143-29500600ab49)
+
 > ⚠️ Note: These Quanta settings are recommended for microcontrollers running at 80MHz to keep all subsystems synced. Should you decide to change your clock speed, you will need to modify these values accordingly.
 
 3. Save & regenerate code.
@@ -28,3 +30,5 @@ To set up **TIM16**:
    - Set `Counter Period` to `5000 - 1`.
 3. Save & regenerate code.
 4. Ensure `MX_TIM16_Init();` has been generated in `main.c`
+
+![image](https://github.com/user-attachments/assets/72880c4b-6130-407c-8012-82d510a07b0f)
