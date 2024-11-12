@@ -49,7 +49,7 @@ All you need is any old STM32 project!
 6. Go back to your terminal and commit the changes:
     ```bash
     git add Drivers/tsat-utilities-kit
-    git commit -m "Import TSAT Utilities Kit"
+    git commit -m "Install TSAT Utilities Kit"
     ```
 7. Push to the remote repository
     ```bash
