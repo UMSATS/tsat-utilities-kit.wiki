@@ -26,7 +26,7 @@ This module uses a flexible **callback** approach to handle events such as incom
 The  `CANWrapper_InitTypeDef` structure contains many settings that tune the module to your needs.
 
 ```c
-CANWrapper_InitTypeDef wc_init = {
+CANWrapper_InitTypeDef cw_init = {
 		.node_id = NODE_ADCS,    // your subsystem's unique ID in the CAN network.
 		.notify_of_acks = false, // whether to notify you of incoming ACK's.
 
@@ -41,7 +41,7 @@ CANWrapper_InitTypeDef wc_init = {
 To initialise CAN Wrapper, call `CANWrapper_Init` sometime after `MX_CAN1_Init` with your chosen settings:
 
 ```c
-CANWrapper_Init(wc_init);
+CANWrapper_Init(cw_init);
 ```
 
 ## Polling Events
