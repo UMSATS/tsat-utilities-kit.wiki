@@ -40,8 +40,12 @@ All you need is any old STM32 project!
     git submodule add https://github.com/UMSATS/tsat-utilities-kit Drivers/tsat-utilities-kit
     ```
 3. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`.
+![image](https://github.com/user-attachments/assets/06df8a73-5488-48ec-82a9-df282e04c443)
 4. Leave all configurations selected and hit `OK`.
-5. Next, you will need to enable CAN and TIM16 as required by the CAN Wrapper Module. For detailed instructions, visit the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide).
+
+![image](https://github.com/user-attachments/assets/59422c0e-13c1-4a5c-b44b-ca127c7d8a01)
+
+5. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN and TIM16 as required by the CAN Wrapper Module.
 6. Go back to your terminal and commit the changes:
     ```bash
     git add Drivers/tsat-utilities-kit
