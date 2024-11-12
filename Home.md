@@ -48,7 +48,7 @@ All you need is any old STM32 project!
 5. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN and TIM16 as required by the CAN Wrapper Module.
 6. Go back to your terminal and commit the changes:
     ```bash
-    git add Drivers/tsat-utilities-kit
+    git add -A
     git commit -m "Install TSAT Utilities Kit"
     ```
 7. Push to the remote repository
@@ -65,7 +65,7 @@ The following steps will update your copy of TUK to the most recent commit:
 4. `cd` back to the root folder of your project.
 5. Enter:
 ```bash
-git add .
+git add -A
 git commit -m "Update TSAT Utilities Kit"
 git push
 ```
