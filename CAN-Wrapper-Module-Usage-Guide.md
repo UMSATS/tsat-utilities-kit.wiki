@@ -45,9 +45,9 @@ CANWrapper_Init(cw_init);
 
 ## Polling Events
 
-When an event occurs, (such as a new message arrival or a CAN error is detected) CAN Wrapper places it into a queue for future processing. This is to keep interrupt service routines (ISRs) as short as possible.
+When an event occurs, (such as a new message arrival or a CAN error is detected) CAN Wrapper puts it into a queue for deferred processing. This was a design decision which arose from the need to keep interrupt service routines (ISRs) as short as possible.
 
-Because of this design choice, CAN Wrapper will not trigger your callbacks (i.e. `message_callback` or `error_callback`) until you've explicitly instructed it to process the queues.
+Because of this design choice, CAN Wrapper will not trigger your callbacks (i.e. `message_callback` or `error_callback`) until you've explicitly instructed it to process events.
 
 Call `CANWrapper_Poll_Messages` to process incoming messages, and `CANWrapper_Poll_Errors` to process errors.
 
