@@ -54,7 +54,7 @@ The resulting output is:
 
 ## Setup
 
-In order to see your program's output, you will need to do some setup in STM32CubeIDE. [This article](https://www.codeinsideout.com/blog/stm32/swv/#swv-windows) includes step-by-step instructions on how to do that.
+In order to see your program's output, you will need to do some setup in STM32CubeIDE. [This article](https://www.steppeschool.com/pages/blog/stm32-printf-function-swv-stm32cubeide) includes step-by-step instructions on how to do that.
 
 # Debug Logger
 
