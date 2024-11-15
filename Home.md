@@ -43,19 +43,21 @@ All you need is any old STM32 project!
     ```bash
     git submodule add https://github.com/UMSATS/tsat-utilities-kit External/tsat-utilities-kit
     ```
-3. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`.
-![image](https://github.com/user-attachments/assets/06df8a73-5488-48ec-82a9-df282e04c443)
-4. Leave all configurations selected and hit `OK`.
+4. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`.
+
+![image](https://github.com/user-attachments/assets/e30eb95c-88f2-43eb-98f5-ff0784856af0)
+
+5. Leave all configurations selected and hit `OK`.
 
 ![image](https://github.com/user-attachments/assets/59422c0e-13c1-4a5c-b44b-ca127c7d8a01)
 
-5. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN and TIM16 as required by the CAN Wrapper Module.
-6. Go back to your terminal and commit the changes:
+6. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN and TIM16 as required by the CAN Wrapper Module.
+7. Go back to your terminal and commit the changes. Note this will also commit any other changes you've made to the project. Consider committing existing changes in a separate commit.
     ```bash
     git add -A
     git commit -m "Install TSAT Utilities Kit"
     ```
-7. Push to the remote repository
+8. Push to the remote repository to sync GitHub with your local repository.
     ```bash
     git push origin main
     ```
