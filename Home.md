@@ -31,13 +31,17 @@ All you need is any old STM32 project!
 
 ### Steps
 
-1. Navigate to your project folder in your terminal:
+1. In STM32CubeIDE, add a folder named "External" to your project root.
+
+![image](https://github.com/user-attachments/assets/b1a13e96-89d8-498e-b111-8b6d43a062d3)
+
+2. Then open your terminal, and navigate to your project folder in your terminal:
     ```bash
     cd your/project/path
     ```
-2. Add this repository as a submodule into your `Drivers/` folder:
+3. Add this repository as a submodule into your project with:
     ```bash
-    git submodule add https://github.com/UMSATS/tsat-utilities-kit Drivers/tsat-utilities-kit
+    git submodule add https://github.com/UMSATS/tsat-utilities-kit External/tsat-utilities-kit
     ```
 3. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`.
 ![image](https://github.com/user-attachments/assets/06df8a73-5488-48ec-82a9-df282e04c443)
