@@ -1,4 +1,4 @@
-> ❗ Attention: The Error Tracker has been removed since PR [#35](https://github.com/UMSATS/tsat-utilities-kit/pull/35).
+> 🚨 **Attention:** The Error Tracker has been removed since PR [#35](https://github.com/UMSATS/tsat-utilities-kit/pull/35).
 
 Welcome to the **Error Tracker Usage Guide**. This guide will walk you through how to use the Error Tracker with examples.
 
