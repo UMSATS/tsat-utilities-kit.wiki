@@ -49,9 +49,7 @@ When an event occurs, (such as a new message arrival or a CAN error is detected)
 
 Because of this design choice, CAN Wrapper will not trigger your callbacks (i.e. `message_callback` or `error_callback`) until you've explicitly instructed it to process events.
 
-Call `CANWrapper_Poll_Messages` to process incoming messages, and `CANWrapper_Poll_Errors` to process errors.
-
-In most cases, putting these function calls side-by-side in your main loop will work well.
+Call `CANWrapper_Poll_Events` to process incoming messages and errors. In most cases, putting this function call in your main loop will work fine.
 
 ## Immediate Mode
 
