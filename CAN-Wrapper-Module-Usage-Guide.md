@@ -125,7 +125,7 @@ void on_message_received(CANMessage msg)
 }
 ```
 
-> 🛟 Best Practice: As usual, make sure to have sanity checks in place in all your functions, especially if a function is meant to directly handle data from the CAN bus. You cannot assume the data you are receiving is valid and correct!
+> 🦺 Best Practice: As usual, make sure to have sanity checks in place in all your functions, especially if a function is meant to directly handle data from the CAN bus. You cannot assume the data you are receiving is valid and correct!
 
 ## Handling Errors
 
@@ -204,7 +204,7 @@ bool Report_PCB_Temp()
 }
 ```
 
-> 🛟 Best Practice: Unless your best judgement says otherwise, favour hard-coding the recipient of a message you are about to send. This reduces the variability of behaviour in your code.
+> 🦺 Best Practice: Unless your best judgement says otherwise, favour hard-coding the recipient of a message you are about to send. This keeps your code more predictable.
 
 ### The `CANMessage` Type
 
