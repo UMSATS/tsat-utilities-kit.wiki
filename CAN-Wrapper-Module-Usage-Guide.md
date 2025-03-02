@@ -157,7 +157,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 }
 ```
 
-> ⚠️ Note: The error handling functionality is quite bare in this version. It only notifies of timeouts, but there a plenty of other things that can go wrong. Expect improvements in the future.
+> 🗒️ Note: The error handling functionality is quite bare in this version. It only notifies of timeouts, but there a plenty of other things that can go wrong. Expect improvements in the future.
 
 ## Additional Examples
 
