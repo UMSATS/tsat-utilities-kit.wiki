@@ -30,8 +30,6 @@ Here's an example program using the print macros:
 
 int main()
 {
-  /* HAL init... */
-  
   PRINT_INFO("This is a test");
   PRINT_WARN("This is a warning. There's about to be an error!");
   PRINT_ERROR("Ahhh, your board is on fire!");
