@@ -1,3 +1,5 @@
+> ⚠️ **Warning:** The API for CAN Wrapper was recently changed in [#47](https://github.com/UMSATS/tsat-utilities-kit/pull/47). Some names or functions might be different. The Software team is working on updating this page to reflect the new changes. Until then we encourage readers to consult the header files (`.h`) and note any differences. The overall concepts discussed here still apply.
+
 Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you through how to use the CAN Wrapper Module with examples.
 
 ## Table of Contents
