@@ -1,4 +1,4 @@
-> ⚠️ **Warning:** The API for CAN Wrapper was recently changed in [#47](https://github.com/UMSATS/tsat-utilities-kit/pull/47). Some names or functions might be different. The Software team is working on updating this page to reflect the new changes. Until then we encourage readers to read the header files (`.h`) and note the differences. That said, most concepts here still apply (except for Immediate mode).
+> ⚠️ **Warning:** The API for CAN Wrapper was recently changed in [#47](https://github.com/UMSATS/tsat-utilities-kit/pull/47). Some names or functions might be different. The Software team is working on updating this page to reflect the new changes. Until then we encourage readers to read the header files (`.h`) and note the differences. That said, most concepts here still apply.
 
 Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you through how to use the CAN Wrapper Module with examples.
 
@@ -53,19 +53,11 @@ Because of this design choice, CAN Wrapper will not trigger your callbacks (i.e.
 
 Call `CANWrapper_Poll_Events` to process incoming messages and errors. In most cases, putting this function call in your main loop will work fine.
 
-## Immediate Mode
+## RTOS Mode
 
-If instead you wish to have full control over the processing of incoming messages, CAN Wrapper offers an Immediate Mode.
+If you would like CAN Wrapper to run on a separate task using RTOS, you will need to enable RTOS mode.
 
-In Immediate Mode, messages are directly forwarded to the `message_callback` on arrival. In this mode, it will be illegal to call `CANWrapper_Poll_Messages` as there will be no queue to poll.
-
-If you are using RTOS and wish to process messages in an asynchronous task, the recommended approach is to enable Immediate Mode and use the `message_callback` as a "loading zone" where messages are placed into an RTOS queue to be processed in a dedicated task.
-
-> ⚠️ Caution: Remember that when you are using Immediate Mode, your message callback is called from within an ISR. This means all contemporary wisdom about ISR-safety applies. Keep processing short, and be weary that your code could be executing during any state of your program (valid or invalid).
-
-To enable Immediate Mode, open your STM32 project, and navigate to `Project > Properties > C/C++ Build > Settings > MCU GCC Compiler > Preprocessor`. On the right hand panel, click the "Add" button to add the symbol `CWM_IMMEDIATE_MODE`. This will cause the CAN Wrapper Module to compile in Immediate Mode.
-
-Keep in mind, Immediate Mode only affects the processing of messages, not errors. You must still make regular calls to `CANWrapper_Poll_Errors` to ensure errors are detected by your program. If you are using RTOS, it's recommended that you create a dedicated task for this purpose that executes at regular time intervals.
+We are working on documenting this mode. In the meantime, please consult your team lead.
 
 ## Receiving Messages
 
