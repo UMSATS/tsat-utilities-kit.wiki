@@ -57,7 +57,7 @@ Call `CANWrapper_Poll_Events` to process incoming messages and errors. In most c
 
 RTOS mode enables asynchronous and real-time message handling in the CAN wrapper. When enabled, this mode offloads message processing to a dedicated RTOS task and queue. CAN messages are placed in a message queue and processed by a dedicated RTOS task. This separation allows for efficient handling of high-throughput or time-critical data.
 
-###Enabling RTOS Mode
+### Enabling RTOS Mode
 To enable RTOS mode, add the preprocessor symbol CAN_WRAPPER_RTOS_MODE in your project settings. This triggers the inclusion of RTOS-specific code sections during compilation, ensuring that the CAN wrapper initializes the RTOS queue and task.
 
 ## Receiving Messages
