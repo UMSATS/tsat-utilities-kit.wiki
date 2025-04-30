@@ -58,7 +58,37 @@ Call `CANWrapper_Poll_Events` to process incoming messages and errors. In most c
 RTOS mode enables asynchronous and real-time message handling in the CAN wrapper. When enabled, this mode offloads message processing to a dedicated RTOS task and queue. CAN messages are placed in a message queue and processed by a dedicated RTOS task. This separation allows for efficient handling of high-throughput or time-critical data.
 
 ### Enabling RTOS Mode
-To enable RTOS mode, add the preprocessor symbol CAN_WRAPPER_RTOS_MODE in your project settings. This triggers the inclusion of RTOS-specific code sections during compilation, ensuring that the CAN wrapper initializes the RTOS queue and task.
+To enable RTOS mode, add the preprocessor symbol ```c CAN_WRAPPER_RTOS_MODE``` in your project settings. This triggers the inclusion of RTOS-specific code sections during compilation, ensuring that the CAN wrapper initializes the RTOS queue and task.
+
+#### Initialization
+Initially only one mode was planned (which we now refer to as "Normal Mode"). Basically, this is the default behaviour and is the most applicable to the subsystems. The only exception being CDH, who require RTOS mode.
+
+In Normal mode, the user passes in basic information like this :
+
+```c
+CANWrapper_InitTypeDef cw_init = {
+        .node_id = NODE_ADCS,    // your subsystem's unique ID in the CAN network.
+        .notify_of_acks = false, // whether to notify you of incoming ACK's.
+
+        .hcan = &hcan1,  // pointer to the CAN peripheral handle.
+        .htim = &htim16, // pointer to the timer handle.
+
+        .message_callback = &on_message_received, // called when a new message is polled.
+        .error_callback = &on_error_occured;      // called when a communication error occurs.
+};
+```
+There is nothing else to be passed here. The CAN wrapper has its own internal queues for storing events (i.e. incoming messages and IO errors). Users can then hook in their callbacks (.message_callback and .error_callback above) and they will get called the next time Poll_Events is called (assuming there is at least one event).
+
+RTOS mode was added later specifically for CDH because their firmware runs on a real-time operating system. This type of system lets them handle multiple tasks at the same time—like managing input/output—while assigning priority levels to each task. Unlike the Normal mode, RTOS comes with its own built-in tools and structures, like queues, to manage how things are processed.
+
+In this mode, the CAN Wrapper integrates directly with the RTOS’s native queue system. This approach simplifies integration for CDH by letting them manage message handling in the same way they already manage their other tasks—using familiar configurations like queue size, task priority, and other RTOS-specific parameters. This consistency reduces complexity and improves maintainability across their codebase.
+
+In RTOS mode:
+```c
+
+```
+
+
 
 ## Receiving Messages
 
