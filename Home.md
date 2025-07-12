@@ -45,7 +45,7 @@ All you need is any old STM32 project!
     ```bash
     git submodule add https://github.com/UMSATS/tsat-utilities-kit External/tsat-utilities-kit
     ```
-4. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`.
+4. From STM32CubeIDE, right click on the `tsat-utilities-kit/Inc` folder and select `Add/remove include path...`. (If you can't open the folder, you may need to refresh your workspace. To do that, right click and hit "Refresh" over the project root)
 
 ![image](https://github.com/user-attachments/assets/e30eb95c-88f2-43eb-98f5-ff0784856af0)
 
