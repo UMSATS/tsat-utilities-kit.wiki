@@ -55,7 +55,7 @@ All you need is any old STM32 project!
 
 ![image](https://github.com/user-attachments/assets/59422c0e-13c1-4a5c-b44b-ca127c7d8a01)
 
-6. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN and TIM16 as required by the CAN Wrapper Module.
+6. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN as required by the CAN Wrapper Module.
 7. Go back to your terminal and commit the changes. Note this will also commit any other changes you've made to the project. Consider committing existing changes in a separate commit.
     ```bash
     git add -A
