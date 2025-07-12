@@ -61,6 +61,8 @@ All you need is any old STM32 project!
 
 <img width="891" height="640" alt="Screenshot 2025-07-12 165149" src="https://github.com/user-attachments/assets/05f05f84-76ec-4c26-aced-3f000024caca" />
 
+You will get a pop-up that asks if you want to rebuild the index. Hit "Rebuild Index".
+
 7. Go back to your terminal and commit the changes. Note this will also commit any other changes you've made to the project. Consider committing existing changes in a separate commit.
     ```bash
     git add -A
