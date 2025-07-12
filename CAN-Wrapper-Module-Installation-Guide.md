@@ -1,4 +1,4 @@
-CAN Wrapper Module requires enabling of at least one CAN peripheral to be enabled in order to work. In fact, you won't be able to compile your project without following the below steps.
+CAN Wrapper Module requires enabling at least one CAN peripheral in order to work. In fact, you won't be able to compile your project without following the below steps.
 
 The below instructions assume an L452RE microcontroller. But CAN Wrapper is compatible with any STM32 with at least one CAN peripheral.
 
