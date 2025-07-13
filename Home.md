@@ -57,7 +57,7 @@ All you need is any old STM32 project!
 
 6. Next, follow the [CAN Wrapper Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide) to enable CAN as required by the CAN Wrapper Module.
 
-7. Next, you will need to define the compiler symbol so TUK can distinguish what kind of microprocessor is being used. For most projects, this will be the L452. With the project open and selected, find the navbar and go to `Project > Properties`. Then follow the directions shown in the image below:
+7. Next, you will need to define a compiler symbol so TUK can distinguish the family of microprocessor being used. For most UMSATS projects, this will be the L4 family. With the project open and selected, find the navbar and go to `Project > Properties`. Then follow the directions shown in the image below:
 
 <img width="891" height="640" alt="Screenshot 2025-07-12 165149" src="https://github.com/user-attachments/assets/05f05f84-76ec-4c26-aced-3f000024caca" />
 
