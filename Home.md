@@ -33,7 +33,7 @@ All you need is any old STM32 project!
 
 1. In STM32CubeIDE, add a **source** folder named "External" to your project root.
 
-<img width="1041" height="400" alt="image" src="https://github.com/user-attachments/assets/22673f53-9c71-4244-8fb4-8057aa872541" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/22673f53-9c71-4244-8fb4-8057aa872541" />
 
 <img width="600" alt="Screenshot 2025-07-12 163133" src="https://github.com/user-attachments/assets/14d255c4-e8b0-4ae7-a8fe-30e6081cb764" />
 
