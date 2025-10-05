@@ -24,25 +24,21 @@ The CAN Wrapper Module is designed with useability in mind, providing an easy-to
 
 This module uses a flexible **callback** approach to handle events such as incoming messages and communication errors.
 
-The  `CANWrapper_InitTypeDef` structure contains many settings that tune the module to your needs.
+The `CANWrapper_InitTypeDef` lets you provide your callback functions and your subsystem's ID.
 
 ```c
 CANWrapper_InitTypeDef cw_init = {
 		.node_id = NODE_ADCS,    // your subsystem's unique ID in the CAN network.
-		.notify_of_acks = false, // whether to notify you of incoming ACK's.
-
-		.hcan = &hcan1,  // pointer to the CAN peripheral handle.
-		.htim = &htim16, // pointer to the timer handle.
-
 		.message_callback = &on_message_received, // called when a new message is polled.
 		.error_callback = &on_error_occured;      // called when a communication error occurs.
 };
 ```
 
-To initialise CAN Wrapper, call `CANWrapper_Init` sometime after `MX_CAN1_Init` with your chosen settings:
+To initialise CAN Wrapper, call `CANWrapper_CAN_Start` and `CANWrapper_Init` sometime between `osKernelInitialize` and `osKernelStart`:
 
 ```c
-CANWrapper_Init(cw_init);
+CANWrapper_CAN_Start(&hcan1);
+CANWrapper_Init(&cw_init);
 ```
 
 ## Polling Events
