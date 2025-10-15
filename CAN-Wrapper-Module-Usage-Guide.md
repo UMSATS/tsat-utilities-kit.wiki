@@ -6,8 +6,8 @@ Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you thro
 
 1. [Overview](#what-does-this-module-do)
 2. [Initialisation](#initialisation)
-3. [Polling Events](#polling-events)
-4. [Immediate Mode](#immediate-mode)
+3. [A Note on RTOS](#a-note-on-rtos)
+4. [Handling Events](#handling-events)
 5. [Receiving Messages](#receiving-messages)
 6. [Handling Errors](#handling-errors)
 7. [Additional Examples](#additional-examples)
@@ -16,7 +16,7 @@ Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you thro
 
 ## Overview
 
-The CAN Wrapper Module is designed with useability in mind, providing an easy-to-use API that makes sending and receiving messages onboard TSAT as simple as possible. It also does some extra work for you, such as detecting timeouts and errors that are then reported to you. Under the hood, CAN Wrapper Module uses CAN functions from HAL to perform its duties. For this reason, we say it *wraps* HAL's usual CAN interface. The API contains a complete set of functions for sending and receiving messages, and a `CANMessage` structure that's used to represent individual messages. This makes it so that all of our subsystems can seamlessly communicate in a standardized and effective manner.
+The CAN Wrapper Module is designed with usability in mind, providing an easy-to-use API that makes sending and receiving messages onboard TSAT as simple as possible. It also does some extra work for you, such as detecting timeouts and errors that are then reported to you. Under the hood, CAN Wrapper Module uses CAN functions from HAL to perform its duties. For this reason, we say it *wraps* HAL's usual CAN interface. The API contains a complete set of functions for sending and receiving messages, and a `CANMessage` structure that's used to represent individual messages. This makes it so that all of our subsystems can seamlessly communicate in a standardized and effective manner.
 
 > You must configure a CAN peripheral in your project to use CAN Wrapper Module. See the [CAN Wrapper Module Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide).
 
@@ -37,54 +37,21 @@ CANWrapper_InitTypeDef cw_init = {
 To initialise CAN Wrapper, call `CANWrapper_CAN_Start` and `CANWrapper_Init` sometime between `osKernelInitialize` and `osKernelStart`:
 
 ```c
-CANWrapper_CAN_Start(&hcan1);
-CANWrapper_Init(&cw_init);
+CANWrapper_CAN_Start(&hcan1); // starts the CAN peripheral.
+CANWrapper_Init(&cw_init); // initializes CAN Wrapper and its RTOS objects.
 ```
 
-## Polling Events
+## A Note on RTOS
 
-When an event occurs, (such as a new message arrival or a CAN error is detected) CAN Wrapper puts it into a queue for deferred processing. This was a design decision which arose from the need to keep interrupt service routines (ISRs) as short as possible.
+CAN Wrapper uses RTOS, which enables asynchronous and real-time message handling. CAN messages are placed in a message queue and later processed by a dedicated RTOS task. This allows for efficient handling of time-critical data and faster acknowledgement times.
 
-Because of this design choice, CAN Wrapper will not trigger your callbacks (i.e. `message_callback` or `error_callback`) until you've explicitly instructed it to process events.
+CAN Wrapper integrates directly with your subsystem's RTOS, adding its own tasks to the RTOS scheduler. As when using RTOS regularly, it's important to consider that any running task may be interrupted by another one.
 
-Call `CANWrapper_Poll_Events` to process incoming messages and errors. In most cases, putting this function call in your main loop will work fine.
+## Handling Events
 
-## RTOS Mode
+When an event occurs, (such as a new message arrival or a CAN error is detected) CAN Wrapper triggers your callbacks (i.e. `message_callback` or `error_callback`).
 
-RTOS mode enables asynchronous and real-time message handling in the CAN wrapper. When enabled, this mode offloads message processing to a dedicated RTOS task and queue. CAN messages are placed in a message queue and processed by a dedicated RTOS task. This separation allows for efficient handling of high-throughput or time-critical data.
-
-### Enabling RTOS Mode
-To enable RTOS mode, add the preprocessor symbol ```c CAN_WRAPPER_RTOS_MODE``` in your project settings. This triggers the inclusion of RTOS-specific code sections during compilation, ensuring that the CAN wrapper initializes the RTOS queue and task.
-
-#### Initialization
-Initially only one mode was planned (which we now refer to as "Normal Mode"). Basically, this is the default behaviour and is the most applicable to the subsystems. The only exception being CDH, who require RTOS mode.
-
-In Normal mode, the user passes in basic information like this :
-
-```c
-CANWrapper_InitTypeDef cw_init = {
-        .node_id = NODE_ADCS,    // your subsystem's unique ID in the CAN network.
-        .notify_of_acks = false, // whether to notify you of incoming ACK's.
-
-        .hcan = &hcan1,  // pointer to the CAN peripheral handle.
-        .htim = &htim16, // pointer to the timer handle.
-
-        .message_callback = &on_message_received, // called when a new message is polled.
-        .error_callback = &on_error_occured;      // called when a communication error occurs.
-};
-```
-There is nothing else to be passed here. The CAN wrapper has its own internal queues for storing events (i.e. incoming messages and IO errors). Users can then hook in their callbacks (.message_callback and .error_callback above) and they will get called the next time Poll_Events is called (assuming there is at least one event).
-
-RTOS mode was added later specifically for CDH because their firmware runs on a real-time operating system. This type of system lets them handle multiple tasks at the same time—like managing input/output—while assigning priority levels to each task. Unlike the Normal mode, RTOS comes with its own built-in tools and structures, like queues, to manage how things are processed.
-
-In this mode, the CAN Wrapper integrates directly with the RTOS’s native queue system. This approach simplifies integration for CDH by letting them manage message handling in the same way they already manage their other tasks—using familiar configurations like queue size, task priority, and other RTOS-specific parameters. This consistency reduces complexity and improves maintainability across their codebase.
-
-In RTOS mode:
-```c
-
-```
-
-
+Be aware that these callbacks happen in a task context. This means that you need to avoid race conditions and other issues by handling the sharing of resources between your tasks and your callbacks carefully. It also means that the speed of your callbacks is not as crucial as in an ISR context.
 
 ## Receiving Messages
 
@@ -236,6 +203,7 @@ typedef struct
 {
 	CmdID cmd;
 	uint8_t body[CAN_MAX_BODY_SIZE];
+	uint8_t body_size;
 	uint8_t priority;
 	NodeID sender;
 	NodeID recipient;
