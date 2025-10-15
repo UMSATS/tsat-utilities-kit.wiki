@@ -1,4 +1,4 @@
-CAN Wrapper Module requires enabling at least one CAN peripheral in order to work. In fact, you won't be able to compile your project without following the below steps.
+CAN Wrapper Module requires enabling FreeRTOS and at least one CAN peripheral. In fact, you won't be able to compile your project without following the below steps.
 
 The below instructions assume an L452RE microcontroller. But CAN Wrapper is compatible with any STM32 with at least one CAN peripheral.
 
@@ -19,3 +19,13 @@ To set up **CAN**:
 
 3. Save & regenerate code.
 4. Ensure `MX_CAN1_Init();` has been generated in `main.c`
+
+## Enabling RTOS
+
+To enable RTOS, if it isn't already:
+
+1. In your `.ioc` file, navigate to `Middleware and Software Packs > FREERTOS`
+2. Select `CMSIS_V2` as the interface.
+3. Save and generate code.
+
+That's it! CAN Wrapper will automatically configure its tasks and queues.
