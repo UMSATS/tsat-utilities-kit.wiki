@@ -211,9 +211,12 @@ typedef struct
 } CANMessage;
 ```
 
-Note that when transmitting a message, the only two fields that matter are `.cmd` and `.body`. All other fields will be ignored.
+Note that you should avoid creating or modifying messages directly. Instead, use the `SET_MSG_DATA` macro to create a message body to be passed to `CANWrapper_Transmit`. Similarly, use the `GET_MSG_DATA` macro to parse the body of a received message.
+
+Using these macros will make your code easier to work with and provide flexibility for the developers of TUK to change underlying implementations in the future.
 
 Here are some usage examples of the `CANMessage` type:
+> These examples are outdated.
 
 ```c
 CANMessage msg = {0}; // Best Practice: always initialize messages with zeros.
@@ -232,8 +235,6 @@ SET_ARG(msg, 0, uint32_t, large_number);
 uint8_t single_byte = GET_ARG(msg, 0, uint8_t, single_byte); // retrieves byte 0 in the message body.
 uint32_t four_bytes = GET_ARG(msg, 0, uint32_t, four_bytes);  // retrieves bytes 0-3 in the message body.
 ```
-
-Please use the `SET_ARG` and `GET_ARG` macros instead of manually accessing data from the message buffer. This will make your code easier to work with and provides flexibility for the developers of TUK to change underlying implementations in the future.
 
 ## Tips 'n' Tricks
 
