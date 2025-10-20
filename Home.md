@@ -110,10 +110,9 @@ bool Report_PCB_Temp()
 	bool success = TMP235_Read_Temp(&temp);
 	if (success)
 	{
-		uint8_t my_data[3];
-		my_data[0] = (uint8_t)TEL_PCB_TEMP;
-		my_data[1] = (uint8_t)(temp & 0xFF);
-		my_data[2] = (uint8_t)(temp >> 8);
+		uint8_t my_data[CAN_MAX_BODY_SIZE] = {0};
+		SET_MSG_DATA(my_data, 0, uint8_t, TEL_PCB_TEMP);
+		SET_MSG_DATA(my_data, 1, uint16_t, temp);
 		CANWrapper_Transmit(&hcan1, NODE_CDH, CMD_CDH_PROCESS_TELEMETRY_REPORT, my_data);
 	}
 
