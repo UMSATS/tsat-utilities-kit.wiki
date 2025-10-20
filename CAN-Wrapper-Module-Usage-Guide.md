@@ -165,17 +165,16 @@ bool Report_PCB_Temp()
 	ErrorID error = TMP235_Read_Temp(&temp);
 	if (error == ERR_OK)
 	{
-		// now create a message for a report.
-		CANMessage msg = {0};
-		msg.cmd = CMD_CDH_PROCESS_TELEMETRY_REPORT;
+		// now create a message body for a report.
+		uint8_t msg_body[CAN_MAX_BODY_SIZE] = {0};
 		uint8_t tel_key = CREATE_TELEMETRY_KEY(TEL_PCB_TEMP, NODE_ADCS);
-		SET_ARG(msg, 0, uint8_t, tel_key);
-		SET_ARG(msg, 1, uint8_t, s_sequence_num);
-		SET_ARG(msg, 2, uint8_t, 0); // packet #
-		SET_ARG(msg, 3, uint16_t, temp);
+		SET_MSG_DATA(msg_body, 0, uint8_t, tel_key);
+		SET_MSG_DATA(msg_body, 1, uint8_t, s_sequence_num);
+		SET_MSG_DATA(msg_body, 2, uint8_t, 0); // packet #
+		SET_MSG_DATA(msg_body, 3, uint16_t, temp);
 
 		// send the message.
-		CANWrapper_Transmit(NODE_CDH, &msg);
+		CANWrapper_Transmit(&hcan1, NODE_CDH, CMD_CDH_PROCESS_TELEMETRY_REPORT, msg_body);
 
 		s_sequence_num++;
 	}
@@ -183,11 +182,10 @@ bool Report_PCB_Temp()
 	{
 		// failed to read temperature.
 		// send an error report.
-		CANMessage msg = {0};
-		msg.cmd = CMD_CDH_PROCESS_RUNTIME_ERROR;
-		SET_ARG(msg, 0, uint8_t, error);
-		SET_ARG(msg, 1, uint8_t, CONTEXT_REPORTING_PCB_TEMP);
-		CANWrapper_Transmit(NODE_CDH, &msg);
+		uint8_t msg_body[CAN_MAX_BODY_SIZE] = {0};
+		SET_MSG_DATA(msg_body, 0, uint8_t, error);
+		SET_MSG_DATA(msg_body, 1, uint8_t, CONTEXT_REPORTING_PCB_TEMP);
+		CANWrapper_Transmit(&hcan1, NODE_CDH, CMD_CDH_PROCESS_RUNTIME_ERROR, msg_body);
 	}
 
 	return success;
