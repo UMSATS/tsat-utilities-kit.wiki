@@ -124,9 +124,9 @@ Here is starter template for an error handling function. Currently, the only typ
 ```c
 #include "tuk/can_wrapper.h"
 
-void on_error_occured(CANWrapper_ErrorInfo error_info)
+void on_error_occured(CANWrapper_ErrorInfo *error_info)
 {
-	switch (error_info.error)
+	switch (error_info->error)
 	{
 	case CAN_WRAPPER_ERROR_TIMEOUT:
 	{
@@ -139,7 +139,7 @@ void on_error_occured(CANWrapper_ErrorInfo error_info)
 		// your message.
 
 		// If all is well, you can re-send the message to the intended recipient like so:
-		CANWrapper_Transmit(error_info.msg.recipient, &error_info.msg);
+		CANWrapper_Transmit(&hcan1, error_info->msg.recipient, error_info->msg.cmd, error_info->msg.body);
 
 		break;
 	}
