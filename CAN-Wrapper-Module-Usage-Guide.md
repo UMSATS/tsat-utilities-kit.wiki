@@ -63,19 +63,21 @@ Here is starter template for a message handling function. Add your specific subs
 
 #include <stdbool.h>
 
-void on_message_received(CANMessage msg)
+void on_message_received(CAN_HandleTypeDef *hcan, CANMessage *msg)
 {
+	if (*hcan != hcan1) return;
+
 	LogBuffer debug_log;
 	DebugLogger_Push_Buffer(&debug_log);
 
 	ErrorID error = ERR_OK;
 
-	switch (msg.cmd)
+	switch (msg->cmd)
 	{
 	case CMD_PLD_SET_ACTIVE_ENVS: // example command.
 	{
 		// get the command arguments as defined in the command reference.
-		uint16_t envs = GET_ARG(msg, 0, uint16_t); // syntax: GET_ARG(msg, byte #, type)
+		uint16_t envs = GET_MSG_DATA(msg->body, 0, uint16_t); // syntax: GET_MSG_DATA(body, byte #, type)
 
 		// perform instructed action.
 		for (int i = 0; i < 16; i++)
@@ -100,13 +102,13 @@ void on_message_received(CANMessage msg)
 
 	if (error)
 	{
-		CANMessage error_report = {0}; // Best Practice: always initialize messages with zeros.
-		error_report.cmd = CMD_CDH_PROCESS_COMMAND_ERROR;
-		SET_ARG(error_report, 0, uint8_t, error);
-		SET_ARG(error_report, 1, uint8_t, msg.cmd);
-		SET_ARG(error_report, 2, LogBuffer, debug_log);
+		uint8_t error_body[CAN_MAX_BODY_SIZE] = {0}; // Best Practice: always initialize message bodies with zeros.
 
-		CANWrapper_Transmit(NODE_CDH, &error_report);
+		SET_MSG_DATA(error_body, 0, uint8_t, error);
+		SET_MSG_DATA(error_body, 1, uint8_t, msg.cmd);
+		SET_MSG_DATA(error_body, 2, LogBuffer, debug_log);
+
+		CANWrapper_Transmit(&hcan1, NODE_CDH, CMD_CDH_PROCESS_COMMAND_ERROR, error_body);
 	}
 
 	DebugLogger_Pop_Buffer();
