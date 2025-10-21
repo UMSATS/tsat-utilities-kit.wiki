@@ -185,13 +185,13 @@ Two callbacks are added to `CANWrapper_InitTypeDef` to provide greater control o
 ```c
 void rx_callback(const CAN_HandleTypeDef *hcan, const CANMessage *msg, uint8_t *rx_behaviour) {
 	if (msg->recipient == NODE_ADCS) {
-		rx_behaviour |= RX_HANDLE; // tells CAN Wrapper to trigger message_callback
+		*rx_behaviour |= RX_HANDLE; // tells CAN Wrapper to trigger message_callback
 	}
 	if (msg->cmd == CMD_ADCS_SET_MAGNETORQUER_DIRECTION) {
-		rx_behaviour |= RX_ACK; // tells CAN Wrapper to send an ACK
+		*rx_behaviour |= RX_ACK; // tells CAN Wrapper to send an ACK
 	}
 	if (msg->sender == NODE_ADCS && !msg->is_ack) {
-		rx_behaviour |= RX_CLEAR_TX_STORE; // tells CAN Wrapper that an ACK has been received for a sent message
+		*rx_behaviour |= RX_CLEAR_TX_STORE; // tells CAN Wrapper that an ACK has been received for a sent message
 	}
 }
 ```
