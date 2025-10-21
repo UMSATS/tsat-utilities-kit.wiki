@@ -190,7 +190,7 @@ void rx_callback(const CAN_HandleTypeDef *hcan, const CANMessage *msg, uint8_t *
 	if (msg->cmd == CMD_ADCS_SET_MAGNETORQUER_DIRECTION) {
 		*rx_behaviour |= RX_ACK; // tells CAN Wrapper to send an ACK
 	}
-	if (msg->sender == NODE_ADCS && !msg->is_ack) {
+	if (msg->sender == NODE_ADCS && msg->is_ack) {
 		*rx_behaviour |= RX_CLEAR_TX_STORE; // tells CAN Wrapper that an ACK has been received for a sent message
 	}
 }
