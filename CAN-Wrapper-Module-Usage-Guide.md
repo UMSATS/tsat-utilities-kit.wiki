@@ -10,15 +10,16 @@ Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you thro
 4. [Handling Events](#handling-events)
 5. [Receiving Messages](#receiving-messages)
 6. [Handling Errors](#handling-errors)
-7. [Additional Examples](#additional-examples)
-8. [Tips 'n' Tricks](#tips-n-tricks)
-9. [Additional Reading](#additional-reading)
+7. [Advanced API](#advanced-api)
+8. [Additional Examples](#additional-examples)
+9. [Tips 'n' Tricks](#tips-n-tricks)
+10. [Additional Reading](#additional-reading)
 
 ## Overview
 
 The CAN Wrapper Module is designed with usability in mind, providing an easy-to-use API that makes sending and receiving messages onboard TSAT as simple as possible. It also does some extra work for you, such as detecting timeouts and errors that are then reported to you. Under the hood, CAN Wrapper Module uses CAN functions from HAL to perform its duties. For this reason, we say it *wraps* HAL's usual CAN interface. The API contains a complete set of functions for sending and receiving messages, and a `CANMessage` structure that's used to represent individual messages. This makes it so that all of our subsystems can seamlessly communicate in a standardized and effective manner.
 
-> You must configure a CAN peripheral in your project to use CAN Wrapper Module. See the [CAN Wrapper Module Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide).
+> You must configure a CAN peripheral and enable RTOS in your project to use CAN Wrapper Module. See the [CAN Wrapper Module Installation Guide](https://github.com/UMSATS/tsat-utilities-kit/wiki/CAN-Wrapper-Module-Installation-Guide).
 
 ## Initialisation
 
@@ -148,6 +149,71 @@ void on_error_occured(CANWrapper_ErrorInfo *error_info)
 ```
 
 > 🗒️ Note: The error handling functionality is quite bare in this version. It only notifies of timeouts, but there a plenty of other things that can go wrong. Expect improvements in the future.
+
+## Advanced API
+
+CAN Wrapper has an optional API which provides some advanced features, which is useful for hardware-in-the-loop devices but **should not be used for flight code**. To enable the advanced API, define the symbol `CAN_WRAPPER_ADVANCED_API` in your preprocessor settings.
+
+The changes in the advanced API are as follows:
+
+### The `CANWrapper_Transmit_Raw` Function
+
+`CANWrapper_Transmit` is replaced with `CANWrapper_Transmit_Raw`. This function allows you to send completely custom, even nonsensical, messages. Additionally, the `node_id` field is removed from `CANWrapper_InitTypeDef`, allowing the sender to masquerade as any subsystem.
+
+For (bad) example:
+
+```c
+CANMessage msg = {
+	.cmd = CMD_CDH_DEPLOY_ANTENNA;
+	.body = { 0 },
+	.body_size = 3,
+	.priority = 12,
+	.sender = NODE_PAYLOAD,
+	.recipient = NODE_POWER,
+	.is_ack = false
+}
+bool strict_timeout = false; // CAN Wrapper will ignore an ACK timeout error
+CANWrapper_Transmit_Raw(&hcan1, &msg, strict_timeout);
+```
+
+### TX and RX Callbacks
+
+Two callbacks are added to `CANWrapper_InitTypeDef` to provide greater control over message handling.
+
+`rx_callback` is called when a CAN message is received, and lets you selectively choose what CAN Wrapper should do with the message:
+
+```c
+void rx_callback(const CAN_HandleTypeDef *hcan, const CANMessage *msg, uint8_t *rx_behaviour) {
+	if (msg->recipient == NODE_ADCS) {
+		rx_behaviour |= RX_HANDLE; // tells CAN Wrapper to trigger message_callback
+	}
+	if (msg->cmd == CMD_ADCS_SET_MAGNETORQUER_DIRECTION) {
+		rx_behaviour |= RX_ACK; // tells CAN Wrapper to send an ACK
+	}
+	if (msg->sender == NODE_ADCS && !msg->is_ack) {
+		rx_behaviour |= RX_CLEAR_TX_STORE; // tells CAN Wrapper that an ACK has been received for a sent message
+	}
+}
+```
+> 🦺 Note: `rx_callback` happens in an ISR context.
+
+`tx_callback` is called once a CAN message has been sent. You can implement any handling you want:
+
+```c
+void tx_callback(const CAN_HandleTypeDef *hcan, const CANMessage *msg) {
+	if (*hcan == &hcan1) {
+		// release a TX mutex, allowing another message to be sent
+		osMutexRelease(txMutexHandle);
+	}
+	else if (*hcan == &hcan2) {
+		// send confirmation of TX over UART
+		uint8_t serializedData[12];
+		serializeCANMessage(msg, serializedData);
+		serializedData[11] = TX_CONFIRMATION;
+		HAL_UART_Transmit(&huart1, serializedData, sizeof(serializedData), HAL_MAX_DELAY);
+	}
+}
+```
 
 ## Additional Examples
 
