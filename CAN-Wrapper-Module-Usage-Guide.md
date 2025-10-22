@@ -30,7 +30,7 @@ The `CANWrapper_InitTypeDef` lets you provide your callback functions and your s
 ```c
 CANWrapper_InitTypeDef cw_init = {
 		.node_id = NODE_ADCS,    // your subsystem's unique ID in the CAN network.
-		.message_callback = &on_message_received, // called when a new message is polled.
+		.message_callback = &on_message_received, // called when a message is received and ready to be handled.
 		.error_callback = &on_error_occured;      // called when a communication error occurs.
 };
 ```
