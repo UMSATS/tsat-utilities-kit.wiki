@@ -1,5 +1,3 @@
-> ⚠️ **Warning:** The API for CAN Wrapper was recently changed in [#47](https://github.com/UMSATS/tsat-utilities-kit/pull/47). Some names or functions might be different. The Software team is working on updating this page to reflect the new changes. Until then we encourage readers to read the header files (`.h`) and note the differences. That said, most concepts here still apply.
-
 Welcome to the **CAN Wrapper Module Usage Guide**. This guide will walk you through how to use the CAN Wrapper Module with examples.
 
 ## Table of Contents
@@ -262,7 +260,7 @@ bool Report_PCB_Temp()
 
 ### The `CANMessage` Type
 
-Here's the full definition of the `CANMessage` type:
+When receiving a message, you will have to read the fields of the `CANMessage` type:
 
 ```c
 typedef struct
@@ -281,25 +279,19 @@ Note that you should avoid creating or modifying messages directly. Instead, use
 
 Using these macros will make your code easier to work with and provide flexibility for the developers of TUK to change underlying implementations in the future.
 
-Here are some usage examples of the `CANMessage` type:
-> These examples are outdated.
+Here are some usage examples of the `SET_MSG_DATA` and `GET_MSG_DATA` macros:
 
 ```c
-CANMessage msg = {0}; // Best Practice: always initialize messages with zeros.
+uint8_t msg_body[CAN_MAX_BODY_SIZE] = {0}; // Best Practice: always initialize messages with zeros.
 
-msg.cmd = CMD_CDH_PROCESS_HEARTBEAT;  // set command ID.
-
-msg.body[0] = 'A'; // set first byte in message body. (ie. the byte after command ID)
-SET_ARG(msg, 0, char, 'A'); // equivalent.
-
-// SET_ARG allows you to assign larger types to the message body very easily.
+// SET_MSG_DATA allows you to assign larger types to the message body very easily.
 // Warning: make sure your data is no more than 7 bytes! (56 bits)
 uint32_t large_number = 4294967295;
-SET_ARG(msg, 0, uint32_t, large_number);
+SET_MSG_DATA(msg_body, 0, uint32_t, large_number);
 
 // you can access arguments in a similar way
-uint8_t single_byte = GET_ARG(msg, 0, uint8_t, single_byte); // retrieves byte 0 in the message body.
-uint32_t four_bytes = GET_ARG(msg, 0, uint32_t, four_bytes);  // retrieves bytes 0-3 in the message body.
+uint8_t single_byte = GET_MSG_DATA(msg, 0, uint8_t); // retrieves byte 0 in the message body.
+uint32_t four_bytes = GET_MSG_DATA(msg, 0, uint32_t);  // retrieves bytes 0-3 in the message body.
 ```
 
 ## Tips 'n' Tricks
